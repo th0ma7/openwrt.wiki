@@ -114,7 +114,7 @@ Je redémarre ensuite afin de confirmer que tous les services s'initient adéqua
 root@openwrt:~# reboot
 ```
 
-### Luci SSL et Francais
+### LUCI en mode SSL et langue Française
 
 L'interface d'administration graphique Luci n'est pas installé par défaut en français ni avec le soutien SSL.  Installer les paquets suivants:
 ```
@@ -125,3 +125,43 @@ root@openwrt:~# /etc/init.d/uhttpd start
 ```
 
 Référence: http://wiki.openwrt.org/doc/howto/luci.essentials
+
+# WIFI à 40MHz (300Mbps)
+Il est possible sur plusieurs routeur d'optimiser la puissance du signal wifi 802.11n à 40MHz (300Mbps). Cependant par défaut OpenWRT ajuste le mode à 20MHz avec une vitesse maximale théorique de 130Mbps:
+```
+root@openwrt:~# ubus call network.wireless status | grep htmode
+                        "htmode": "HT20",
+                        "htmode": "HT20",
+```
+On valide que notre routeur permet le mode à 40MHz sur chaque bande:
+```
+root@openwrt:~# iw phy phy0 info
+Wiphy phy0
+        Band 1:
+                Capabilities: 0x11ef
+                        HT20/HT40
+
+root@th0ma7-router:~# iw phy phy1 info
+Wiphy phy1
+        Band 2:
+                Capabilities: 0x11ef
+                        HT20/HT40
+```
+On augmente cette valeur à 40MHz avec un débit théorique à 300Mbps:
+```
+root@openwrt:~# uci set wireless.radio0.htmode=HT40
+root@openwrt:~# uci set wireless.radio1.htmode=HT40
+root@openwrt:~# uci changes wireless
+root@openwrt:~# uci commit
+```
+On redémarre:
+```
+root@openwrt:~# reboot
+```
+On valide que le mode à 40MHz est bien actif suivant le redémarrage:
+```
+root@openwrt:~# ubus call network.wireless status | grep htmode
+                        "htmode": "HT40"
+                        "htmode": "HT40"
+```
+Référence: https://wiki.openwrt.org/doc/uci/wireless#mhz_channel_width_up_to_300_mbps_for_80211n_devices_only
