@@ -117,7 +117,7 @@ root@openwrt:~# opkg update
 root@openwrt:~# opkg install luci-ssl luci-i18n-base-fr wget ddns-scripts luci-i18n-ddns-fr sqm-scripts luci-app-sqm bandwidthd miniupnpd luci-app-upnp luci-i18n-upnp-fr
 ```
 
-Ensuite j'efface les fichiers de configuration proposés par défaut (`/etc/config/*-opkg`):
+**OPTIONNEL:** Ensuite j'efface les fichiers de configuration proposés par défaut (`/etc/config/*-opkg`):
 ```
 root@openwrt:~# rm -f /etc/config/ddns-opkg /etc/config/sqm-opkg /etc/config/upnpd-opkg /etc/config/bandwidthd-opkg
 ```
