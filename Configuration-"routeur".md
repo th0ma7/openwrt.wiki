@@ -1,3 +1,6 @@
+# Configuration "routeur"
+La configuration proposée qui suit a pour but de mettre en place quelques configurations de base sur votre routeur OpenWRT.
+
 # Nom de machine (`hostname`)
 La première modification que j'effectue est d'assigner un nom au périphérique:
 ```
