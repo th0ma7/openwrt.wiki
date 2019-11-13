@@ -1,5 +1,3 @@
-# TP-Link WDR4300
-
 Je possède entre autre un TL-WDR4300-v1.3 dont je suis plutôt satisfait. Il me sert de routeur principal à titre de point d'entrée sur mon réseau. La procédure qui suit présume que le routeur a déjà été imagé avec OpenWRT et que l'on désire appliquer une mise à jour.
 
 # Documentations
