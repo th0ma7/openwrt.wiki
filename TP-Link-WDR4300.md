@@ -9,6 +9,11 @@ Je possède entre autre un TL-WDR4300-v1.3 dont je suis plutôt satisfait. Il me
 
 Pour les intéressés voici les différentes images disponibles pour ce modèle de routeur. Personnellement je recommande à plus récente version OpenWRT:
 
+Version [OpenWRT 19.07.0-rc1](https://downloads.openwrt.org/releases/19.07.0-rc1/targets/ar71xx/generic/):
+* [openwrt-19.07.0-rc1-ar71xx-generic-tl-wdr4300-v1-squashfs-factory.bin](https://downloads.openwrt.org/releases/19.07.0-rc1/targets/ar71xx/generic/openwrt-19.07.0-rc1-ar71xx-generic-tl-wdr4300-v1-squashfs-factory.bin)
+* [openwrt-19.07.0-rc1-ar71xx-generic-tl-wdr4300-v1-squashfs-sysupgrade.bin](https://downloads.openwrt.org/releases/19.07.0-rc1/targets/ar71xx/generic/openwrt-19.07.0-rc1-ar71xx-generic-tl-wdr4300-v1-squashfs-sysupgrade.bin)
+* [sha256sums](https://downloads.openwrt.org/releases/19.07.0-rc1/targets/ar71xx/generic/sha256sums)
+
 Version [OpenWRT 18.06.5](https://downloads.openwrt.org/releases/18.06.0/targets/ar71xx/generic/):
 * [openwrt-18.06.5-ar71xx-generic-tl-wdr4300-v1-squashfs-factory.bin](https://downloads.openwrt.org/releases/18.06.5/targets/ar71xx/generic/openwrt-18.06.5-ar71xx-generic-tl-wdr4300-v1-squashfs-factory.bin)
 * [openwrt-18.06.5-ar71xx-generic-tl-wdr4300-v1-squashfs-sysupgrade.bin](https://downloads.openwrt.org/releases/18.06.5/targets/ar71xx/generic/openwrt-18.06.5-ar71xx-generic-tl-wdr4300-v1-squashfs-sysupgrade.bin)
@@ -21,47 +26,66 @@ Se connecter au routeur via SSH:
 Télécharger et vérifier l’image. Personnellement j'ai une forte préférence à utiliser la plus récente version officielle:
 ```
 root@openwrt:~# cd /tmp
-root@openwrt:~# wget --no-check-certificate https://downloads.openwrt.org/releases/18.06.0/targets/ar71xx/generic/openwrt-18.06.0-ar71xx-generic-tl-wdr4300-v1-squashfs-sysupgrade.bin
-root@openwrt:~# wget --no-check-certificate https://downloads.openwrt.org/releases/18.06.0/targets/ar71xx/generic/sha256sums
+root@openwrt:~# wget --no-check-certificate https://downloads.openwrt.org/releases/19.07.0-rc1/targets/ar71xx/generic/openwrt-19.07.0-rc1-ar71xx-generic-tl-wdr4300-v1-squashfs-sysupgrade.bin
+root@openwrt:~# wget --no-check-certificate https://downloads.openwrt.org/releases/19.07.0-rc1/targets/ar71xx/generic/sha256sums
 root@openwrt:~# sha256sum -c sha256sums 2>/dev/null | grep OK
-openwrt-18.06.0-ar71xx-generic-tl-wdr4300-v1-squashfs-sysupgrade.bin: OK
+openwrt-19.07.0-rc1-ar71xx-generic-tl-wdr4300-v1-squashfs-sysupgrade.bin: OK
 ```
 ATTENTION: À FAIRE SUR RÉSEAU CABLÉ, PAS SUR WIFI!
 
 Lancer le processus de mise à jour - laisser aller le processus même s'il semble demander une confirmation!
 ```
-root@openwrt:~# sysupgrade -v /tmp/openwrt-18.06.0-ar71xx-generic-tl-wdr4300-v1-squashfs-sysupgrade.bin
+root@openwrt:~# sysupgrade -v /tmp/openwrt-19.07.0-rc1-ar71xx-generic-tl-wdr4300-v1-squashfs-sysupgrade.bin
 Image metadata not found
 Saving config files...
-...
+etc/config/bandwidthd
+etc/config/ddns
+etc/config/ddns-opkg
+etc/config/dhcp
+etc/config/dhcp-CLEANUP
+etc/config/dhcp-ORIG
+etc/config/dropbear
+etc/config/firewall
+etc/config/luci
+etc/config/network
+etc/config/rpcd
+etc/config/sqm
+etc/config/system
+etc/config/ubootenv
+etc/config/ucitrack
+etc/config/uhttpd
+etc/config/upnpd
+etc/config/wireless
+etc/dropbear/authorized_keys
+etc/dropbear/dropbear_rsa_host_key
+etc/group
+etc/hosts
+etc/inittab
+etc/luci-uploads/.placeholder
+etc/opkg/keys/1035ac73cc4e59e3
+etc/opkg/keys/5151f69420c3f508
+etc/opkg/keys/72a57f2191b211e0
+etc/opkg/keys/792d9d9b39f180dc
+etc/opkg/keys/9ef4694208102c43
+etc/opkg/keys/b26f36ae0f4106d
+etc/opkg/keys/b5043e70f9a75cde
+etc/opkg/keys/c10b9afab19ee428
+etc/opkg/keys/dace9d4df16896bf
+etc/opkg/keys/dd6de0d06bbd3d85
 etc/passwd
 etc/profile
 etc/rc.local
 etc/shadow
 etc/shells
 etc/sysctl.conf
-etc/sysctl.d/local.conf
-killall: watchdog: no process killed
-Sending TERM to remaining processes ... uhttpd luci luci ntpd netifd dnsmasq odhcpd ubusd askfirst dynamic_dns_upd logd rpcd 
-Sending KILL to remaining processes ... askfirst 
-Switching to ramdisk...
-Performing system upgrade...
-Unlocking firmware ...
-
-Writing from <stdin> to firmware ...  
-Appending jffs2 data from /tmp/sysupgrade.tgz to firmware..
-    
-Upgrade completed
-Rebooting system...
-umount: can't unmount /dev/pts: Resource busy
-umount: can't unmount /dev: Resource busy
-umount: can't unmount /tmp: Resource busy
-packet_write_wait: Connection to 192.168.80.1 port 22: Broken pipe
+Commencing upgrade. Closing all shell sessions.
+Connection to 192.168.80.1 closed by remote host.
+Connection to 192.168.80.1 closed.
 ```
 
-Résultat OpenWRT 18.06.5:
+Résultat OpenWRT 19.07.0-rc1:
 ```
-BusyBox v1.28.4 () built-in shell (ash)
+BusyBox v1.30.1 () built-in shell (ash)
 
   _______                     ________        __
  |       |.-----.-----.-----.|  |  |  |.----.|  |_
@@ -69,10 +93,10 @@ BusyBox v1.28.4 () built-in shell (ash)
  |_______||   __|_____|__|__||________||__|  |____|
           |__| W I R E L E S S   F R E E D O M
  -----------------------------------------------------
- OpenWrt 18.06.5, r7897-9d401013fc
+ OpenWrt 19.07.0-rc1, r10649-c4fdb377a2
  -----------------------------------------------------
-root@openwrt:~# uname -a
-Linux openwrt 4.9.198 #0 Tue Nov 5 14:12:18 2019 mips GNU/Linux
+root@th0ma7-router:~# uname -a
+Linux th0ma7-router 4.14.151 #0 Tue Nov 5 23:26:40 2019 mips GNU/Linux
 ```
 ## Paquets recommandés (Post mise-à-jour)
 Je recommande l'installation de quelques paquets optionnels auxquels je fais référence dans les procédures suivantes:
@@ -90,7 +114,7 @@ Dans mon cas j'utilise les outils suivants:
 Suivant la mise à jour la configuration a été conservée cependant je dois donc réinstaller ces outils:
 ```
 root@openwrt:~# opkg update
-root@openwrt:~# opkg install wget ddns-scripts luci-i18n-ddns-fr sqm-scripts luci-app-sqm bandwidthd miniupnpd luci-app-upnp luci-i18n-upnp-fr
+root@openwrt:~# opkg install luci-ssl luci-i18n-base-fr wget ddns-scripts luci-i18n-ddns-fr sqm-scripts luci-app-sqm bandwidthd miniupnpd luci-app-upnp luci-i18n-upnp-fr
 ```
 
 Ensuite j'efface les fichiers de configuration proposés par défaut (`/etc/config/*-opkg`):
