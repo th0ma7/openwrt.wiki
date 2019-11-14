@@ -187,3 +187,39 @@ root@openwrt:~# ubus call network.wireless status | grep htmode
                         "htmode": "HT40"
 ```
 Référence: https://wiki.openwrt.org/doc/uci/wireless#mhz_channel_width_up_to_300_mbps_for_80211n_devices_only
+
+# Journaux à distance
+Il peut s'avérer intéressant d'agglomérer les journaux (`logs`) en un lieu unique.  Ce qui suit permet de distribuer vers une destination l'ensemble des journaux de votre routeur principal.
+
+Configure le service de journal vers la destination voulue (`192.168.80.10:514` en `UDP`)
+```
+root@openwrt:~# uci set system.@system[0].log_ip='192.168.80.10'
+root@openwrt:~# uci set system.@system[0].log_port='514'
+root@openwrt:~# uci set system.@system[0].log_proto='udp'
+root@openwrt:~# uci changes system
+root@openwrt:~# uci commit system
+root@openwrt:~# /etc/init.d/system restart
+```
+
+Créer une règle de pare-feu afin de permettre aux journaux d'être distribués sur le LAN:
+```
+root@openwrt:~# uci add firewall rule
+root@openwrt:~# uci set firewall.@rule[-1].name='ACCEPT-LOG-DEVICE-LAN'
+root@openwrt:~# uci set firewall.@rule[-1].dest='lan'
+root@openwrt:~# uci set firewall.@rule[-1].dest_port='514'
+root@openwrt:~# uci set firewall.@rule[-1].target='ACCEPT'
+root@openwrt:~# uci set firewall.@rule[-1].proto='udp'
+root@openwrt:~# uci set firewall.@rule[-1].enabled='1'
+root@openwrt:~# uci changes firewall
+root@openwrt:~# uci commit
+root@openwrt:~# /etc/init.d/firewall restart
+```
+
+Redémarrer le serveur de journaux:
+```
+root@openwrt:~# /etc/init.d/log restart
+```
+Le suivi de l'état des journaux locaux avec `logread -f` devrait afficher ceci:
+```
+Tue Nov 12 23:19:00 2019 daemon.info logread[3909]: Logread connected to 192.168.80.10:514
+```
