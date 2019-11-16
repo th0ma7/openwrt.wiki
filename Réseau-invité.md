@@ -1,8 +1,8 @@
-L'objectif de la procédure est de créer un nouveau réseau nommé "guest" via un VLAN afin d'offrir l'internet à nos visiteurs à la maison tout en limitant les risques de sécurité, virus, partage involontaire de données et surtout avec une limitation de bande passante (pratique avec les amis de nos enfants!). Les grandes lignes sont:
-* Création d’un nouveau VLAN pour un réseau “guest” (visiteurs) ayant accès à l’internet mais à aucun autre périphérique du réseau interne.
-* Association à un interface wlan0.1 en 2.4ghz
-* Empêcher les périphériques WI-FI de se voir (option isolate=1)
-* Limitation de la bande passante pour ce VLAN en débit et quantité
+L'objectif de la procédure est de créer un nouveau réseau pour nos visiteurs nommé `guest` via un VLAN afin d'offrir l'internet à nos visiteurs à la maison tout en limitant les risques de sécurité, virus, partage involontaire de données et surtout avec une limitation de bande passante (pratique avec les amis de nos enfants!). Les grandes lignes sont:
+* Création d’un nouveau VLAN pour un réseau `guest` (visiteurs) ayant accès à l’internet mais à aucun autre périphérique du réseau interne.
+* Association à un interface `wlan0.1` en 2.4ghz et `wlan1.1` 5hgz sur routeur et/ou le point d'accès (AP)
+* Empêcher les périphériques WI-FI de se voir (`option isolate=1`)
+* Limitation de la bande passante via `sqm` pour ce VLAN en débit et quantité
 
 Personnellement je trouve plus aisé d'utiliser une plage IP complètement différente pour chacun de mes sous réseaux. Il est alors aisé de confirmer l'état des périphériques lorsque l'on en valide la connexion.
 
@@ -10,7 +10,7 @@ Réfécences:
 * https://wiki.openwrt.org/doc/recipes/guest-wlan
 * https://wiki.openwrt.org/doc/recipes/guest-wlan-webinterface
 
-# Création du réseau "guest"
+# ROUTEUR: Création du réseau "guest"
 Créer les interfaces:
 ```
 uci delete network.guest
@@ -38,15 +38,21 @@ uci set dhcp.guest.interface=guest
 uci set dhcp.guest.start=20
 uci set dhcp.guest.limit=10
 uci set dhcp.guest.leasetime=1h
-uci set dhcp.guest.dhcp_option='3,10.10.80.1'
-uci add_list dhcp.guest.dhcp_option='6,10.10.80.1,8.8.8.8,8.8.4.4'
 uci set dhcp.guest.dhcpv6='server'
 uci set dhcp.guest.ra='server'
 uci changes dhcp.guest
 uci commit
 ```
-Créer le nouveau VLAN et l'assigner à aucun port physique (mis à part le port 0 représentant le CPU logique et non pas un port physique à proprement parler)
 
+**OPTIONNEL:** Forcer la passerelle et faire pointer la résolution DNS des clients vers google (ou autre):
+```
+uci set dhcp.guest.dhcp_option='3,10.10.80.1'
+uci add_list dhcp.guest.dhcp_option='6,10.10.80.1,8.8.8.8,8.8.4.4'
+uci changes dhcp.guest
+uci commit
+```
+Créer le nouveau VLAN et l'assigner à aucun port physique pour le moment (mis à part le port 0 représentant le CPU logique et non pas un port physique à proprement parler)
+```
 uci add network switch_vlan
 uci set network.@switch_vlan[-1].device='switch0'
 uci set network.@switch_vlan[-1].vlan='3'
@@ -54,13 +60,46 @@ uci set network.@switch_vlan[-1].ports='0t'
 uci show network.@switch_vlan[-1]
 uci changes network
 uci commit
-
+```
 Redémarrer les services:
+```
+root@openwrt:~# /etc/init.d/network restart
+root@openwrt:~# /etc/init.d/dnsmasq restart
+```
 
-root@OpenWrt|LEDE:~# /etc/init.d/network restart
-root@OpenWrt|LEDE:~# /etc/init.d/dnsmasq restart
+# Point d'accès (AP): Création du réseau "guest"
+Créer les interfaces:
+* Le routeur principal utilise l'adresse statique `10.10.80.1`
+* Le point d'accès utilise l'adresse statique `10.10.80.2`
+```
+uci delete network.guest
+uci set network.guest=interface
+uci set network.guest.proto=static
+uci set network.guest.ifname='eth0.3'
+uci set network.guest.type='bridge'
+uci set network.guest.ipaddr=10.10.80.2
+uci set network.guest.netmask=255.255.255.0
+uci set network.guest.broadcast='10.10.80.255'
+uci set network.guest.ip6assign='60'
+uci changes network.guest
+uci commit
+```
+Créer le nouveau VLAN et l'assigner à aucun port physique pour le moment (mis à part le port 0 représentant le CPU logique et non pas un port physique à proprement parler)
+```
+uci add network switch_vlan
+uci set network.@switch_vlan[-1].device='switch0'
+uci set network.@switch_vlan[-1].vlan='3'
+uci set network.@switch_vlan[-1].ports='0t'
+uci show network.@switch_vlan[-1]
+uci changes network
+uci commit
+```
+Redémarrer les services:
+```
+root@openwrt:~# /etc/init.d/network restart
+```
 
-Surveillance du trafic via bandwidthd
+# Surveillance du trafic via bandwidthd
 
 Par défaut bandwidthd fait l'analyse des paquets uniquement sur l'interface br-lan. Si l'on veut surveiller l'ensemble plusieurs réseaux il faut changer l'interface par défaut par "any" puis ajouter chacun de nos sous-réseaux:
 
