@@ -12,6 +12,10 @@ Références:
 
 # ROUTEUR: Création du réseau `guest`
 Créer les interfaces:
+* Le routeur principal utilise l'adresse statique `10.10.80.1`
+Dans mon cas j'utilise le modèle TP-Link WDR4300 à titre de routeur principal et il ne possède qu'un seul interface: `eth0`
+* `CPU (eth0)`: est réservé à la fois pour le port identifié `WAN` ainsi que `LAN1`, `LAN2`, `LAN3`, `LAN4`
+* Le réseau invité `guest` sera établi sur l'interface `eth0` et le VLAN ID 3 : `eth0.3`
 ```
 uci delete network.guest
 uci set network.guest=interface
@@ -21,7 +25,7 @@ uci set network.guest.type='bridge'
 uci set network.guest.ipaddr=10.10.80.1
 uci set network.guest.netmask=255.255.255.0
 uci set network.guest.broadcast='10.10.80.255'
-uci set network.guest.ip6assign='60'
+uci set network.guest.ip6assign='64'
 uci changes network.guest
 uci commit
 ```
@@ -71,16 +75,20 @@ root@openwrt:~# /etc/init.d/dnsmasq restart
 Créer les interfaces:
 * Le routeur principal utilise l'adresse statique `10.10.80.1`
 * Le point d'accès utilise l'adresse statique `10.10.80.2`
+Dans mon cas j'utilise le modèle TP-Link Archer C2600 à titre de point d'accès et il possède deux interfaces: `eth0` et `eth1`
+* `CPU (eth0)`: est réservé pour le port identifié `WAN`
+* `CPU (eth1)`: est réservé pour les ports identifiés `LAN1`, `LAN2`, `LAN3`, `LAN4`
+* Le réseau invité `guest` sera établi sur l'interface `eth1` et le VLAN ID 3 : `eth1.3`
 ```
 uci delete network.guest
 uci set network.guest=interface
 uci set network.guest.proto=static
-uci set network.guest.ifname='eth0.3'
+uci set network.guest.ifname='eth1.3'
 uci set network.guest.type='bridge'
 uci set network.guest.ipaddr=10.10.80.2
 uci set network.guest.netmask=255.255.255.0
 uci set network.guest.broadcast='10.10.80.255'
-uci set network.guest.ip6assign='60'
+uci set network.guest.ip6assign='64'
 uci changes network.guest
 uci commit
 ```
