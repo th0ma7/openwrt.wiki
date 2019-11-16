@@ -16,16 +16,33 @@ Détails:
 Dans mon cas j'utilise le modèle TP-Link WDR4300 à titre de routeur principal et il ne possède qu'un seul interface: `eth0`
 * `CPU (eth0)`: est réservé à la fois pour le port identifié `WAN` ainsi que `LAN1`, `LAN2`, `LAN3`, `LAN4`
 * Le réseau invité `guest` sera établi sur l'interface `eth0` et le VLAN ID 3 : `eth0.3`
-* Le réseau invité `guest` sera aussi rendu disponible sur un seul port physique (Port 2, `LAN1`)
+* Le réseau invité `guest` sera aussi rendu disponible sur le Port 2 (`LAN1`) qui reliera notre point d'accès (AP)
 
-|        |         | Port 0       | Port 1 | Port 2   | Port 3   | Port 4   | Port 5   |
-|:------:|:-------:|:------------:|:------:|:--------:|:--------:|:--------:|:--------:|
-| Réseau | VLAN ID | CPU          | WAN    | LAN1     | LAN2     | LAN3     | LAN4     |
-| LAN    | 1       | tagged       | off    | untagged | untagged | untagged | untagged |
-| WAN    | 2       | tagged       | tagged | off      | off      | off      | off      |
-| WAN6   | 2       | tagged       | tagged | off      | off      | off      | off      |
-| guest  | 3       | tagged       | off    | tagged   | off      | off      | off      |
-|        |         |              |        | Trunk    |          |          |          |
+|        |         |                   | Port 0       | Port 1 | Port 2   | Port 3   | Port 4   | Port 5   |
+|:------:|:-------:|:-----------------:|:------------:|:------:|:--------:|:--------:|:--------:|:--------:|
+| Réseau | VLAN ID | `@switch_vlan[*]` | CPU          | WAN    | LAN1     | LAN2     | LAN3     | LAN4     |
+| LAN    | 1       | 0                 | tagged       | off    | untagged | untagged | untagged | untagged |
+| WAN    | 2       | 1                 | tagged       | tagged | off      | off      | off      | off      |
+| WAN6   | 2       | 1                 | tagged       | tagged | off      | off      | off      | off      |
+| guest  | 3       | 2 (nouveau)       | tagged       | off    | tagged   | off      | off      | off      |
+|        |         |                   |              |        | Trunk    |          |          |          |
+
+État actuel du VLAN ID 1 (`@switch_vlan[0]`):
+```
+root@th0ma7-router:~# uci show network.@switch_vlan[0]
+network.cfg071ec7=switch_vlan
+network.cfg071ec7.device='switch0'
+network.cfg071ec7.vlan='1'
+network.cfg071ec7.ports='0t 2 3 4 5'
+```
+État actuel du VLAN ID 2 (`@switch_vlan[1]`):
+```
+root@th0ma7-router:~# uci show network.@switch_vlan[1]
+network.cfg081ec7=switch_vlan
+network.cfg081ec7.device='switch0'
+network.cfg081ec7.vlan='2'
+network.cfg081ec7.ports='0t 1'
+```
 
 Créer les interfaces:
 ```
@@ -72,7 +89,7 @@ Créer le nouveau VLAN et l'assigner à aucun port physique pour le moment (mis 
 uci add network switch_vlan
 uci set network.@switch_vlan[-1].device='switch0'
 uci set network.@switch_vlan[-1].vlan='3'
-uci set network.@switch_vlan[-1].ports='0t'
+uci set network.@switch_vlan[-1].ports='0t 2t'
 uci show network.@switch_vlan[-1]
 uci changes network
 uci commit
@@ -84,13 +101,41 @@ root@openwrt:~# /etc/init.d/dnsmasq restart
 ```
 
 # Point d'accès (AP): Création du réseau `guest`
-Créer les interfaces:
+Dans mon cas j'utilise le modèle TP-Link Archer C2600 à titre de point d'accès et il possède deux interfaces: `eth0` et `eth1`:
 * Le routeur principal utilise l'adresse statique `10.10.80.1`
 * Le point d'accès utilise l'adresse statique `10.10.80.2`
-Dans mon cas j'utilise le modèle TP-Link Archer C2600 à titre de point d'accès et il possède deux interfaces: `eth0` et `eth1`
 * `CPU (eth0)`: est réservé pour le port identifié `WAN`
 * `CPU (eth1)`: est réservé pour les ports identifiés `LAN1`, `LAN2`, `LAN3`, `LAN4`
 * Le réseau invité `guest` sera établi sur l'interface `eth1` et le VLAN ID 3 : `eth1.3`
+* Le réseau invité `guest` sera établi sur l'interface `eth0` et le VLAN ID 3 : `eth0.3`
+* Le réseau invité `guest` sera aussi rendu disponible sur le Port 2 (`LAN1`) qui reliera notre point d'accès (AP)
+
+|        |         |                   | Port 0       | Port 1 | Port 2   | Port 3   | Port 4   | Port 5   | Port 6 |
+|:------:|:-------:|:-----------------:|:------------:|:------------:|:------:|:--------:|:--------:|:--------:|:--------:|
+| Réseau | VLAN ID | `@switch_vlan[*]` | CPU (`eth0`) | CPU (`eth1`) | WAN    | LAN1     | LAN2     | LAN3     | LAN4     |
+| LAN    | 1       | 0                 | tagged       | off    | untagged | untagged | untagged | untagged |
+| WAN    | 2       | 1                 | tagged       | tagged | off      | off      | off      | off      |
+| WAN6   | 2       | 1                 | tagged       | tagged | off      | off      | off      | off      |
+| guest  | 3       | 2 (nouveau)       | tagged       | off    | tagged   | off      | off      | off      |
+|        |         |                   |              |        | Trunk    |          |          |          |
+
+État actuel du VLAN ID 1 (`@switch_vlan[0]`):
+```
+root@th0ma7-router:~# uci show network.@switch_vlan[0]
+network.cfg071ec7=switch_vlan
+network.cfg071ec7.device='switch0'
+network.cfg071ec7.vlan='1'
+network.cfg071ec7.ports='0t 2 3 4 5'
+```
+État actuel du VLAN ID 2 (`@switch_vlan[1]`):
+```
+root@th0ma7-router:~# uci show network.@switch_vlan[1]
+network.cfg081ec7=switch_vlan
+network.cfg081ec7.device='switch0'
+network.cfg081ec7.vlan='2'
+network.cfg081ec7.ports='0t 1'
+```
+Créer les interfaces:
 ```
 uci delete network.guest
 uci set network.guest=interface
