@@ -6,11 +6,11 @@ L'objectif de la procédure est de créer un nouveau réseau pour nos visiteurs 
 
 Personnellement je trouve plus aisé d'utiliser une plage IP complètement différente pour chacun de mes sous réseaux. Il est alors aisé de confirmer l'état des périphériques lorsque l'on en valide la connexion.
 
-Réfécences:
+Références:
 * https://wiki.openwrt.org/doc/recipes/guest-wlan
 * https://wiki.openwrt.org/doc/recipes/guest-wlan-webinterface
 
-# ROUTEUR: Création du réseau "guest"
+# ROUTEUR: Création du réseau `guest`
 Créer les interfaces:
 ```
 uci delete network.guest
@@ -67,7 +67,7 @@ root@openwrt:~# /etc/init.d/network restart
 root@openwrt:~# /etc/init.d/dnsmasq restart
 ```
 
-# Point d'accès (AP): Création du réseau "guest"
+# Point d'accès (AP): Création du réseau `guest`
 Créer les interfaces:
 * Le routeur principal utilise l'adresse statique `10.10.80.1`
 * Le point d'accès utilise l'adresse statique `10.10.80.2`
