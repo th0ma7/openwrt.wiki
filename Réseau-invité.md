@@ -2,7 +2,7 @@ L'objectif de la procédure est de créer un nouveau réseau pour nos visiteurs 
 * Création d’un nouveau VLAN pour un réseau `guest` (visiteurs) ayant accès à l’internet mais à aucun autre périphérique du réseau interne.
 * Association à un interface `wlan0.1` en 2.4ghz et `wlan1.1` 5hgz sur routeur et/ou le point d'accès (AP)
 * Empêcher les périphériques WI-FI de se voir (`option isolate=1`)
-* Limitation de la bande passante via `sqm` pour ce VLAN en débit et quantité
+* Limitation de la bande passante via `bandwidthd` et `sqm` pour ce VLAN en débit et quantité
 
 Personnellement je trouve plus aisé d'utiliser une plage IP complètement différente pour chacun de mes sous réseaux. Il est alors aisé de confirmer l'état des périphériques lorsque l'on en valide la connexion.
 
