@@ -111,7 +111,7 @@ Dans mon cas j'utilise le modèle TP-Link Archer C2600 à titre de point d'accè
 * `CPU (eth1)`: est réservé pour les ports identifiés `LAN1`, `LAN2`, `LAN3`, `LAN4`
 * Le réseau invité `guest` sera établi sur l'interface `eth1` et le VLAN ID 3 : `eth1.3`
 * Le réseau invité `guest` sera rendu disponible sur le Port 4 (`LAN4`) qui reliera notre point d'accès (AP) au routeur principal
-* Le réseau invité `guest` sera rendu disponible exclusivement sur le Port 1 (`LAN1`) nous permettant de tester le réseau
+* Le réseau invité `guest` sera rendu disponible en mode exclusif sur le Port 1 (`LAN1`) nous permettant de tester le réseau
 
 |        |         |                   | Port<br>0    | Port<br>1 | Port<br>2 | Port<br>3 | Port<br>4 | Port<br>5   | Port<br>6 |
 |:------:|:-------:|:-----------------:|:------------:|:--------:|:--------:|:--------:|:--------:|:--------:|:------------:|
