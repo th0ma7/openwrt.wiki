@@ -173,6 +173,55 @@ Redémarrer les services:
 root@openwrt:~# /etc/init.d/network restart
 ```
 
+# ROUTEUR: Configuration du pare-feu
+
+Créer une zone guest:
+```
+uci add firewall zone
+uci set firewall.@zone[-1].name=guest
+uci set firewall.@zone[-1].network=guest
+uci set firewall.@zone[-1].input=REJECT
+uci set firewall.@zone[-1].forward=REJECT
+uci set firewall.@zone[-1].output=ACCEPT
+```
+Autoriser l’accès à l’internet:
+```
+uci add firewall forwarding
+uci set firewall.@forwarding[-1].src='guest'
+uci set firewall.@forwarding[-1].dest='wan'
+```
+Autoriser les requêtes DNS:
+```
+uci add firewall rule
+uci set firewall.@rule[-1].name='Allow DNS Queries From GUEST'
+uci set firewall.@rule[-1].src=guest
+uci set firewall.@rule[-1].dest_port=53
+uci set firewall.@rule[-1].proto=udp
+uci set firewall.@rule[-1].target=ACCEPT
+```
+Autoriser les requêtes DHCP afin d'obtenir une adresse IP sur le réseau guest:
+```
+uci add firewall rule
+uci set firewall.@rule[-1].name='Allow DHCP Requests From GUEST'
+uci set firewall.@rule[-1].src=guest
+uci set firewall.@rule[-1].src_port=68
+uci set firewall.@rule[-1].dest_port=67
+uci set firewall.@rule[-1].proto=udp
+uci set firewall.@rule[-1].target=ACCEPT
+```
+Permettre au réseau `LAN` d'accéder au réseau `guest` (mais par l'inverse!):
+```
+uci add firewall forwarding
+uci set firewall.@forwarding[-1].src='lan'
+uci set firewall.@forwarding[-1].dest='guest'
+```
+Appliquer les changements:
+```
+root@OpenWrt|LEDE:~# uci changes firewall
+root@OpenWrt|LEDE:~# uci commit firewall
+root@OpenWrt|LEDE:~# /etc/init.d/firewall restart
+```
+
 # Surveillance du trafic via bandwidthd
 
 Par défaut bandwidthd fait l'analyse des paquets uniquement sur l'interface br-lan. Si l'on veut surveiller l'ensemble plusieurs réseaux il faut changer l'interface par défaut par "any" puis ajouter chacun de nos sous-réseaux:
@@ -490,48 +539,6 @@ off
 	
 
 -
-Configuration du pare-feu
-
-Créer une zone guest:
-
-uci add firewall zone
-uci set firewall.@zone[-1].name=guest
-uci set firewall.@zone[-1].network=guest
-uci set firewall.@zone[-1].input=REJECT
-uci set firewall.@zone[-1].forward=REJECT
-uci set firewall.@zone[-1].output=ACCEPT
-
-Autoriser l’accès à l’internet:
-
-uci add firewall forwarding
-uci set firewall.@forwarding[-1].src='guest'
-uci set firewall.@forwarding[-1].dest='wan'
-
-Autoriser les requêtes DNS:
-
-uci add firewall rule
-uci set firewall.@rule[-1].name='Allow DNS Queries From GUEST'
-uci set firewall.@rule[-1].src=guest
-uci set firewall.@rule[-1].dest_port=53
-uci set firewall.@rule[-1].proto=udp
-uci set firewall.@rule[-1].target=ACCEPT
-
-Autoriser les requêtes DHCP afin d'obtenir une adresse IP sur le réseau guest:
-
-uci add firewall rule
-uci set firewall.@rule[-1].name='Allow DHCP Requests From GUEST'
-uci set firewall.@rule[-1].src=guest
-uci set firewall.@rule[-1].src_port=68
-uci set firewall.@rule[-1].dest_port=67
-uci set firewall.@rule[-1].proto=udp
-uci set firewall.@rule[-1].target=ACCEPT
-
-Appliquer les changements:
-
-root@OpenWrt|LEDE:~# uci changes firewall
-root@OpenWrt|LEDE:~# uci commit firewall
-root@OpenWrt|LEDE:~# /etc/init.d/firewall restart
-
 Réseau WI-FI
 
 Pour le réseau guest je propose par défaut du sans-fil en 2.4Ghz uniquement (radio0) avec les caractéristiques suivantes:
