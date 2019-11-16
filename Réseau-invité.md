@@ -11,11 +11,20 @@ Références:
 * https://wiki.openwrt.org/doc/recipes/guest-wlan-webinterface
 
 # ROUTEUR: Création du réseau `guest`
-Créer les interfaces:
+Détails:
 * Le routeur principal utilise l'adresse statique `10.10.80.1`
 Dans mon cas j'utilise le modèle TP-Link WDR4300 à titre de routeur principal et il ne possède qu'un seul interface: `eth0`
 * `CPU (eth0)`: est réservé à la fois pour le port identifié `WAN` ainsi que `LAN1`, `LAN2`, `LAN3`, `LAN4`
 * Le réseau invité `guest` sera établi sur l'interface `eth0` et le VLAN ID 3 : `eth0.3`
+
+|        |         |              | WAN    | Trunk    | LAN |||
+|:------:|:-------:|:------------:|:------:|:--------:|:--------:|:--------:|:--------:|
+| Réseau | VLAN ID | Port 0 (CPU) | Port 1 | Port 2   | Port 3   | Port 4   | Port 5   |
+| LAN    | 1       | tagged       | off    | untagged | untagged | untagged | untagged |
+| WAN    | 2       | tagged       | tagged | off      | off      | off      | off      |
+| WAN6   | 2       | tagged       | tagged | off      | off      | off      | off      |
+
+Créer les interfaces:
 ```
 uci delete network.guest
 uci set network.guest=interface
