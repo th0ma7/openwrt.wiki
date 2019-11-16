@@ -25,7 +25,7 @@ Dans mon cas j'utilise le modèle TP-Link WDR4300 à titre de routeur principal 
 | WAN    | 2       | 1                 | tagged       | tagged | off      | off      | off      | off      |
 | WAN6   | 2       | 1                 | tagged       | tagged | off      | off      | off      | off      |
 | guest  | 3       | 2 (nouveau)       | tagged       | off    | tagged   | off      | off      | off      |
-|        |         |                   |              |        | Trunk    |          |          |          |
+|        |         |                   |              |        | **TRUNK** |          |          |          |
 
 État actuel du VLAN ID 1 (`@switch_vlan[0]`):
 ```
@@ -33,7 +33,7 @@ root@th0ma7-router:~# uci show network.@switch_vlan[0]
 network.cfg071ec7=switch_vlan
 network.cfg071ec7.device='switch0'
 network.cfg071ec7.vlan='1'
-network.cfg071ec7.ports='0t 2 3 4 5'
+network.cfg071ec7.ports='2 3 4 5 0t'
 ```
 État actuel du VLAN ID 2 (`@switch_vlan[1]`):
 ```
@@ -41,7 +41,7 @@ root@th0ma7-router:~# uci show network.@switch_vlan[1]
 network.cfg081ec7=switch_vlan
 network.cfg081ec7.device='switch0'
 network.cfg081ec7.vlan='2'
-network.cfg081ec7.ports='0t 1'
+network.cfg081ec7.ports='1 0t'
 ```
 
 Créer les interfaces:
@@ -59,6 +59,20 @@ uci changes network.guest
 uci commit
 ```
 
+Créer le nouveau VLAN et l'assigner à aucun port physique pour le moment (mis à part le port 0 représentant le CPU logique et non pas un port physique à proprement parler)
+```
+uci add network switch_vlan
+uci set network.@switch_vlan[-1].device='switch0'
+uci set network.@switch_vlan[-1].vlan='3'
+uci set network.@switch_vlan[-1].ports='2t 0t'
+uci show network.@switch_vlan[-1]
+uci changes network
+uci commit
+```
+Redémarrer le service réseau:
+```
+root@openwrt:~# /etc/init.d/network restart
+```
 On y configure un service de DHCP:
 * Début de la plage DHCP à 20, fin à 29, 10 adresses max `(limit='10')`
 * Durée limitée du bail à 1h
@@ -84,19 +98,8 @@ uci add_list dhcp.guest.dhcp_option='6,10.10.80.1,8.8.8.8,8.8.4.4'
 uci changes dhcp.guest
 uci commit
 ```
-Créer le nouveau VLAN et l'assigner à aucun port physique pour le moment (mis à part le port 0 représentant le CPU logique et non pas un port physique à proprement parler)
+Redémarrer le service DHCP:
 ```
-uci add network switch_vlan
-uci set network.@switch_vlan[-1].device='switch0'
-uci set network.@switch_vlan[-1].vlan='3'
-uci set network.@switch_vlan[-1].ports='0t 2t'
-uci show network.@switch_vlan[-1]
-uci changes network
-uci commit
-```
-Redémarrer les services:
-```
-root@openwrt:~# /etc/init.d/network restart
 root@openwrt:~# /etc/init.d/dnsmasq restart
 ```
 
@@ -110,30 +113,30 @@ Dans mon cas j'utilise le modèle TP-Link Archer C2600 à titre de point d'accè
 * Le réseau invité `guest` sera établi sur l'interface `eth0` et le VLAN ID 3 : `eth0.3`
 * Le réseau invité `guest` sera aussi rendu disponible sur le Port 2 (`LAN1`) qui reliera notre point d'accès (AP)
 
-|        |         |                   | Port 0       | Port 1 | Port 2   | Port 3   | Port 4   | Port 5   | Port 6 |
-|:------:|:-------:|:-----------------:|:------------:|:------------:|:------:|:--------:|:--------:|:--------:|:--------:|
-| Réseau | VLAN ID | `@switch_vlan[*]` | CPU (`eth0`) | CPU (`eth1`) | WAN    | LAN1     | LAN2     | LAN3     | LAN4     |
-| LAN    | 1       | 0                 | tagged       | off    | untagged | untagged | untagged | untagged |
-| WAN    | 2       | 1                 | tagged       | tagged | off      | off      | off      | off      |
-| WAN6   | 2       | 1                 | tagged       | tagged | off      | off      | off      | off      |
-| guest  | 3       | 2 (nouveau)       | tagged       | off    | tagged   | off      | off      | off      |
-|        |         |                   |              |        | Trunk    |          |          |          |
+|        |         |                   | Port<br>0    | Port<br>1 | Port<br>2 | Port<br>3 | Port<br>4 | Port<br>5   | Port<br>6 |
+|:------:|:-------:|:-----------------:|:------------:|:--------:|:--------:|:--------:|:--------:|:--------:|:------------:|
+| Réseau | VLAN ID | `@switch_vlan[*]` | CPU (`eth0`) | LAN1     | LAN2     | LAN3     | LAN4     | WAN      | CPU (`eth1`) |
+| LAN    | 1       | 0                 | off          | untagged | untagged | untagged | untagged | off      | <s>untagged</s><br>tagged |
+| WAN    | 2       | 1                 | untagged     | off      | off      | off      | off      | untagged | off |
+| WAN6   | 2       | 1                 | untagged     | off      | off      | off      | off      | untagged | off |
+| guest  | 3       | 2 (nouveau)       | off          | off      | off      | off      | tagged   | off      | tagged |
+|        |         |                   |              |          |          |          | **TRUNK** |          | |
 
 État actuel du VLAN ID 1 (`@switch_vlan[0]`):
 ```
-root@th0ma7-router:~# uci show network.@switch_vlan[0]
+root@th0ma7-wifi:~# uci show network.@switch_vlan[0]
 network.cfg071ec7=switch_vlan
 network.cfg071ec7.device='switch0'
 network.cfg071ec7.vlan='1'
-network.cfg071ec7.ports='0t 2 3 4 5'
+network.cfg071ec7.ports='1 2 3 4 6'
 ```
 État actuel du VLAN ID 2 (`@switch_vlan[1]`):
 ```
-root@th0ma7-router:~# uci show network.@switch_vlan[1]
+root@th0ma7-wifi:~# uci show network.@switch_vlan[1]
 network.cfg081ec7=switch_vlan
 network.cfg081ec7.device='switch0'
 network.cfg081ec7.vlan='2'
-network.cfg081ec7.ports='0t 1'
+network.cfg081ec7.ports='5 0'
 ```
 Créer les interfaces:
 ```
@@ -154,7 +157,7 @@ Créer le nouveau VLAN et l'assigner à aucun port physique pour le moment (mis 
 uci add network switch_vlan
 uci set network.@switch_vlan[-1].device='switch0'
 uci set network.@switch_vlan[-1].vlan='3'
-uci set network.@switch_vlan[-1].ports='0t'
+uci set network.@switch_vlan[-1].ports='4t 6t'
 uci show network.@switch_vlan[-1]
 uci changes network
 uci commit
