@@ -16,13 +16,16 @@ Détails:
 Dans mon cas j'utilise le modèle TP-Link WDR4300 à titre de routeur principal et il ne possède qu'un seul interface: `eth0`
 * `CPU (eth0)`: est réservé à la fois pour le port identifié `WAN` ainsi que `LAN1`, `LAN2`, `LAN3`, `LAN4`
 * Le réseau invité `guest` sera établi sur l'interface `eth0` et le VLAN ID 3 : `eth0.3`
+* Le réseau invité `guest` sera aussi rendu disponible sur un seul port physique (Port 2, `LAN1`)
 
-|        |         |              | WAN    | Trunk    | LAN |||
+|        |         | Port 0       | Port 1 | Port 2   | Port 3   | Port 4   | Port 5   |
 |:------:|:-------:|:------------:|:------:|:--------:|:--------:|:--------:|:--------:|
-| Réseau | VLAN ID | Port 0 (CPU) | Port 1 | Port 2   | Port 3   | Port 4   | Port 5   |
+| Réseau | VLAN ID | CPU          | WAN    | LAN1     | LAN2     | LAN3     | LAN4     |
 | LAN    | 1       | tagged       | off    | untagged | untagged | untagged | untagged |
 | WAN    | 2       | tagged       | tagged | off      | off      | off      | off      |
 | WAN6   | 2       | tagged       | tagged | off      | off      | off      | off      |
+| guest  | 3       | tagged       | off    | tagged   | off      | off      | off      |
+|        |         |              |        | Trunk    |          |          |          |
 
 Créer les interfaces:
 ```
