@@ -1,8 +1,8 @@
 L'objectif de la procédure est de créer un nouveau réseau pour nos visiteurs nommé `guest` via un VLAN afin d'offrir l'internet à nos visiteurs à la maison tout en limitant les risques de sécurité, virus, partage involontaire de données et surtout avec une limitation de bande passante (pratique avec les amis de nos enfants!). Les grandes lignes sont:
 * Création d’un nouveau VLAN pour un réseau `guest` (visiteurs) ayant accès à l’internet mais à aucun autre périphérique du réseau interne.
-* Création d'un nouveau réseau WIFI offert en 2.4Ghz et 5GHz à partir du point d'accès (AP)
-* Empêcher les périphériques WI-FI de se voir (option `isolate=1`)
-* Limitation de la bande passante via `bandwidthd` et `sqm` pour ce VLAN en débit et quantité
+* Création d'un nouveau réseau WIFI offert en 2.4Ghz et 5Ghz à partir du point d'accès (AP)
+* Empêcher les périphériques WIFI de se voir mutuellement (option `isolate=1`)
+* Limitation de la bande passante via `sqm` et `bandwidthd` pour ce VLAN en débit et quantité
 
 Personnellement je trouve plus aisé d'utiliser une plage IP complètement différente pour chacun de mes sous réseaux. Il est alors aisé de confirmer l'état des périphériques lorsque l'on en valide la connexion.
 
