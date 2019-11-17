@@ -177,7 +177,7 @@ Références:
 
 Sur quelle interface placer SQM:
 * Bell Five via l'interface `pppoe-wan` ou `eth0.35`
-* Videotron ou autre client câble traditionnel `eth0.2`
+* Videotron ou autre client câble traditionnel `br-lan` ou `eth0.2`
 
 Effectuer un test de vitesse chez notre fournisseur de service et faire un ration à 95% de cette vitesse:
 * [https://www.speedtest.net/fr](https://www.speedtest.net/fr)
