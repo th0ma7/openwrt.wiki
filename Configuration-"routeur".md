@@ -165,3 +165,66 @@ Références:
 * http://www.note.id.lv/2013/12/enable-upnp-on-openwrt.html
 * https://wiki.openwrt.org/doc/howto/upnp
 * https://www.howtogeek.com/122487/htg-explains-is-upnp-a-security-risk/
+
+## Limitation de la bande passante avec `sqm`
+Le principe est d'améliorer nos performances en l'impact sur l'internet en configurant une limitation de notre bande passante WAN équivalente à notre vitesse réelle. Ceci évite de tenter de transmettre des paquets à 1 gigabit quand en fait nous n'avons que service internet entre 10mbit et 90mbit et nous permet d'obtenir une performance plus stable.
+
+Références:
+* https://fixmynix.com/openwrt-qos-settings-luci-app-sqm/
+* http://cerowrt-devel.bufferbloat.narkive.com/xRdFCQvF/sqm-and-pppoe-more-questions-than-answers
+* https://www.bufferbloat.net/projects/cerowrt/wiki/Wondershaper_Must_Die/
+* https://www.techrapid.co.uk/openwrt/traffic-shaping-on-openwrt-with-wshaper-on-luci
+
+Sur quelle interface placer SQM:
+* Bell Five via l'interface `pppoe-wan` ou `eth0.35`
+* Videotron ou autre client câble traditionnel `eth0.2`
+
+Effectuer un test de vitesse chez notre fournisseur de service et faire un ration à 95% de cette vitesse:
+* [https://www.speedtest.net/fr](https://www.speedtest.net/fr)
+* [http://testmy.net/](http://testmy.net/)
+* [Bell](https://soutien.bell.ca/Services-Internet/Verification-de-la-vitesse-internet)
+* [Videotron](https://testvitesse.videotron.ca/index-fr.html)
+
+Vitesse maximale obtenue:
+* Amont: 67 Mbps équivaut à 67000 Kbit.
+* Aval: 10.6 Mbit équivaut à 10600 Kbit.
+Paramétrisation SQM:
+* Amont (`sqm.upload`): 67000 * 97% = 65000
+* Aval (`sqm.download`): 10600 * 97% = 10000
+
+Installer Smart Queue Management:
+```
+root@openwrt:~# opkg update
+root@openwrt:~# opkg install luci-app-sqm
+```
+Retirer la configuration par défaut:
+```
+uci del sqm.eth1
+```
+Allouer 65 mbit en amont (`sqm.upload`), 10 mbit en aval (`sqm.download`):
+```
+uci add sqm queue
+uci set sqm.@queue[-1].qdisc_advanced='0'
+uci set sqm.@queue[-1].linklayer='none'
+uci set sqm.@queue[-1].enabled='1'
+uci set sqm.@queue[-1].interface='eth0.2'
+uci set sqm.@queue[-1].qdisc='fq_codel'
+uci set sqm.@queue[-1].script='simplest_tbf.qos'
+uci set sqm.@queue[-1].download='65000'
+uci set sqm.@queue[-1].upload='10000'
+```
+Appliquer les changements
+```
+uci changes sqm
+uci commit
+```
+Activer et redémarrer le service SQM:
+```
+root@openwrt:~# /etc/init.d/sqm enable
+root@openwrt:~# /etc/init.d/sqm restart
+SQM: Starting SQM script: simplest_tbf.qos on br-guest, in: 2500 Kbps, out: 1500 Kbps
+SQM: Using generic sqm_start_default function.
+SQM: get_burst (by duration): the calculated burst/quantum size of 187 bytes was below the minimum of 1749 bytes.
+SQM: get_burst (by duration): the calculated burst/quantum size of 312 bytes was below the minimum of 1749 bytes.
+SQM: simplest_tbf.qos was started on br-guest successfully
+```
