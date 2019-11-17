@@ -10,7 +10,7 @@ Références:
 * https://wiki.openwrt.org/doc/recipes/guest-wlan
 * https://wiki.openwrt.org/doc/recipes/guest-wlan-webinterface
 
-# ROUTEUR: Création du réseau `guest`
+# Configuration ROUTEUR
 Détails:
 * Le routeur principal utilise l'adresse statique `10.10.80.1`
 Dans mon cas j'utilise le modèle TP-Link WDR4300 à titre de routeur principal et il ne possède qu'un seul interface: `eth0`
@@ -43,6 +43,8 @@ network.cfg081ec7.device='switch0'
 network.cfg081ec7.vlan='2'
 network.cfg081ec7.ports='1 0t'
 ```
+
+## Création du réseau `guest`
 
 Créer les interfaces:
 ```
@@ -103,86 +105,7 @@ Redémarrer le service DHCP:
 root@openwrt:~# /etc/init.d/dnsmasq restart
 ```
 
-# Point d'accès (AP): Création du réseau `guest`
-Dans mon cas j'utilise le modèle TP-Link Archer C2600 à titre de point d'accès et il possède deux interfaces: `eth0` et `eth1`:
-* Le routeur principal utilise l'adresse statique `10.10.80.1`
-* Le point d'accès utilise l'adresse statique `10.10.80.2`
-* `CPU (eth0)`: est réservé pour le port identifié `WAN`
-* `CPU (eth1)`: est réservé pour les ports identifiés `LAN1`, `LAN2`, `LAN3`, `LAN4`
-* Le réseau invité `guest` sera établi sur l'interface `eth1` et le VLAN ID 3 : `eth1.3`
-* Le réseau invité `guest` sera rendu disponible sur le Port 4 (`LAN4`) qui reliera notre point d'accès (AP) au routeur principal
-* Le réseau invité `guest` sera rendu disponible en mode exclusif sur le Port 1 (`LAN1`) nous permettant de tester le réseau
-
-|        |         |                   | Port<br>0    | Port<br>6 | Port<br>4 | Port<br>3 | Port<br>2 | Port<br>1 | Port<br>5   |
-|:------:|:-------:|:-----------------:|:------------:|:--------:|:--------:|:--------:|:--------:|:--------:|:------------:|
-| Réseau | VLAN ID | `@switch_vlan[*]` | CPU (`eth0`) | CPU (`eth1`) | LAN1     | LAN2     | LAN3     | LAN4     | WAN      |
-| LAN    | 1       | 0                 | off          | untagged | off | untagged | untagged | untagged | off      |
-| WAN    | 2       | 1                 | untagged     | off | off      | off      | off      | off      | untagged |
-| WAN6   | 2       | 1                 | untagged     | off | off      | off      | off      | off      | untagged |
-| guest  | 3       | 2 (nouveau)       | off          | tagged | untagged | off      | off      | tagged   | off      |
-|        |         |                   |              |          |          |      |    | **TRUNK** |          |
-
-
-État actuel du VLAN ID 1 (`@switch_vlan[0]`):
-```
-root@th0ma7-wifi:~# uci show network.@switch_vlan[0]
-network.cfg071ec7=switch_vlan
-network.cfg071ec7.device='switch0'
-network.cfg071ec7.vlan='1'
-network.cfg071ec7.ports='1 2 3 4 6'
-```
-État actuel du VLAN ID 2 (`@switch_vlan[1]`):
-```
-root@th0ma7-wifi:~# uci show network.@switch_vlan[1]
-network.cfg081ec7=switch_vlan
-network.cfg081ec7.device='switch0'
-network.cfg081ec7.vlan='2'
-network.cfg081ec7.ports='5 0'
-```
-Créer les interfaces:
-```
-uci delete network.guest
-uci set network.guest=interface
-uci set network.guest.proto=static
-uci set network.guest.ifname='eth1.3'
-uci set network.guest.type='bridge'
-uci set network.guest.ipaddr=10.10.80.2
-uci set network.guest.netmask=255.255.255.0
-uci set network.guest.broadcast='10.10.80.255'
-uci set network.guest.ip6assign='64'
-uci changes network.guest
-uci commit
-```
-Désactiver l'accès au réseau local du Port 4 (Luci `LAN1`):
-```
-uci set network.@switch_vlan[0].ports='1 2 3 6'
-uci changes network
-uci commit
-```
-Redémarrer le réseau:
-<br>**IMPORTANT:** Suivant cette étape la communication avec le routeur principal devrait être encore fonctionnelle:
-```
-root@openwrt:~# /etc/init.d/network restart
-```
-Créer le nouveau VLAN et l'assigner aux ports:
-* Port 0 (`CPU eth1`, `6t`) représentant le CPU logique de l'interface réseau associé à `eth1`.
-* Port 1 avec étiquettage VLAN (`LAN4`, `1t`)
-* Port 4 sans étiquettage VLAN (`LAN1`, `4`)
-```
-uci add network switch_vlan
-uci set network.@switch_vlan[-1].device='switch0'
-uci set network.@switch_vlan[-1].vlan='3'
-uci set network.@switch_vlan[-1].ports='1t 4 6t'
-uci show network.@switch_vlan[-1]
-uci changes network
-uci commit
-```
-Redémarrer le réseau:
-```
-root@openwrt:~# /etc/init.d/network restart
-```
-
-# ROUTEUR: Configuration du pare-feu
+## Configuration du pare-feu
 
 Créer une zone guest:
 ```
@@ -229,6 +152,116 @@ Appliquer les changements:
 root@OpenWrt|LEDE:~# uci changes firewall
 root@OpenWrt|LEDE:~# uci commit firewall
 root@OpenWrt|LEDE:~# /etc/init.d/firewall restart
+```
+
+# Point d'accès (AP)
+Dans mon cas j'utilise le modèle TP-Link Archer C2600 à titre de point d'accès et il possède deux interfaces: `eth0` et `eth1`:
+* Le routeur principal utilise l'adresse statique `10.10.80.1`
+* Le point d'accès utilise l'adresse statique `10.10.80.2`
+* `CPU (eth0)`: est réservé pour le port identifié `WAN`
+* `CPU (eth1)`: est réservé pour les ports identifiés `LAN1`, `LAN2`, `LAN3`, `LAN4`
+* Le réseau invité `guest` sera établi sur l'interface `eth1` et le VLAN ID 3 : `eth1.3`
+* Le réseau invité `guest` sera rendu disponible sur le Port 4 (`LAN4`) qui reliera notre point d'accès (AP) au routeur principal
+* Le réseau invité `guest` sera rendu disponible en mode exclusif sur le Port 1 (`LAN1`) nous permettant de tester le réseau
+
+|        |         |                   | Port<br>0    | Port<br>6 | Port<br>4 | Port<br>3 | Port<br>2 | Port<br>1 | Port<br>5   |
+|:------:|:-------:|:-----------------:|:------------:|:--------:|:--------:|:--------:|:--------:|:--------:|:------------:|
+| Réseau | VLAN ID | `@switch_vlan[*]` | CPU (`eth0`) | CPU (`eth1`) | LAN1     | LAN2     | LAN3     | LAN4     | WAN      |
+| LAN    | 1       | 0                 | off          | untagged | off | untagged | untagged | untagged | off      |
+| WAN    | 2       | 1                 | untagged     | off | off      | off      | off      | off      | untagged |
+| WAN6   | 2       | 1                 | untagged     | off | off      | off      | off      | off      | untagged |
+| guest  | 3       | 2 (nouveau)       | off          | tagged | untagged | off      | off      | tagged   | off      |
+|        |         |                   |              |          |          |      |    | **TRUNK** |          |
+
+
+État actuel du VLAN ID 1 (`@switch_vlan[0]`):
+```
+root@th0ma7-wifi:~# uci show network.@switch_vlan[0]
+network.cfg071ec7=switch_vlan
+network.cfg071ec7.device='switch0'
+network.cfg071ec7.vlan='1'
+network.cfg071ec7.ports='1 2 3 4 6'
+```
+État actuel du VLAN ID 2 (`@switch_vlan[1]`):
+```
+root@th0ma7-wifi:~# uci show network.@switch_vlan[1]
+network.cfg081ec7=switch_vlan
+network.cfg081ec7.device='switch0'
+network.cfg081ec7.vlan='2'
+network.cfg081ec7.ports='5 0'
+```
+
+## Prise en charge du réseau `guest`
+Créer les interfaces:
+```
+uci delete network.guest
+uci set network.guest=interface
+uci set network.guest.proto=static
+uci set network.guest.ifname='eth1.3'
+uci set network.guest.type='bridge'
+uci set network.guest.ipaddr=10.10.80.2
+uci set network.guest.netmask=255.255.255.0
+uci set network.guest.broadcast='10.10.80.255'
+uci set network.guest.ip6assign='64'
+uci changes network.guest
+uci commit
+```
+Désactiver l'accès au réseau local du Port 4 (Luci `LAN1`):
+```
+uci set network.@switch_vlan[0].ports='1 2 3 6'
+uci changes network
+uci commit
+```
+Redémarrer le réseau:
+<br>**IMPORTANT:** Suivant cette étape la communication avec le routeur principal devrait être encore fonctionnelle:
+```
+root@openwrt:~# /etc/init.d/network restart
+```
+Créer le nouveau VLAN et l'assigner aux ports:
+* Port 0 (`CPU eth1`, `6t`) représentant le CPU logique de l'interface réseau associé à `eth1`.
+* Port 1 avec étiquettage VLAN (`LAN4`, `1t`)
+* Port 4 sans étiquettage VLAN (`LAN1`, `4`)
+```
+uci add network switch_vlan
+uci set network.@switch_vlan[-1].device='switch0'
+uci set network.@switch_vlan[-1].vlan='3'
+uci set network.@switch_vlan[-1].ports='1t 4 6t'
+uci show network.@switch_vlan[-1]
+uci changes network
+uci commit
+```
+Redémarrer le réseau:
+```
+root@openwrt:~# /etc/init.d/network restart
+```
+## Réseau WI-FI
+je rends par défaut disponible le réseau `guest` en 5Ghz (`radio0`) ainsi qu'en 2.4Ghz (`radio1`) avec les caractéristiques suivantes:
+* Utilise le même SSID que LAN avec l'ajout de `-guest`
+* Utilise à titre de mot de passe quelque chose de simple pour tous tel qu'un code postal, numéro de téléphone, adresse (facile pour tous de s'en souvenir!)
+* Empêche les périphériques connectés de se voir mutuellement (`isolate=1`)
+```
+uci add wireless wifi-iface
+uci set wireless.@wifi-iface[-1].device=radio0
+uci set wireless.@wifi-iface[-1].mode=ap
+uci set wireless.@wifi-iface[-1].network=guest
+uci set wireless.@wifi-iface[-1].encryption=psk2
+uci set wireless.@wifi-iface[-1].isolate=1
+uci set wireless.@wifi-iface[-1].ssid=<SSID>-guest
+uci set wireless.@wifi-iface[-1].key='<#PHONE>'
+uci add wireless wifi-iface
+uci set wireless.@wifi-iface[-1].device=radio1
+uci set wireless.@wifi-iface[-1].mode=ap
+uci set wireless.@wifi-iface[-1].network=guest
+uci set wireless.@wifi-iface[-1].encryption=psk2
+uci set wireless.@wifi-iface[-1].isolate=1
+uci set wireless.@wifi-iface[-1].ssid=<SSID>-guest
+uci set wireless.@wifi-iface[-1].key='<#PHONE>'
+uci changes wireless
+uci commit wireless
+```
+On redémarre le réseau sans-fil:
+```
+root@openwrt:~# wifi reload
 ```
 
 # Surveillance du trafic via bandwidthd
