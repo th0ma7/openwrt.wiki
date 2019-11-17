@@ -154,7 +154,7 @@ uci commit
 ```
 Désactiver l'accès au réseau local via le port 1 (`LAN1`) et activer l'étiquettage du réseau local sur le CPU (`eth1`) hébergé par le Port 6:
 ```
-uci set network.@switch_vlan[0].ports='1t 2 3 6t'
+uci set network.@switch_vlan[0].ports='1 2 3 6'
 uci changes network
 uci commit
 ```
