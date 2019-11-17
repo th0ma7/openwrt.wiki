@@ -27,7 +27,7 @@ Dans mon cas j'utilise le modèle TP-Link WDR4300 à titre de routeur principal 
 | guest  | 3       | 2 (nouveau)       | tagged       | off    | tagged   | off      | off      | off      |
 |        |         |                   |              |        | **TRUNK** |          |          |          |
 
-État actuel du VLAN ID 1 (`@switch_vlan[0]`):
+État actuel des ports associés au `LAN` - VLAN ID 1 (`@switch_vlan[0]`):
 ```
 root@th0ma7-router:~# uci show network.@switch_vlan[0]
 network.cfg071ec7=switch_vlan
@@ -35,7 +35,7 @@ network.cfg071ec7.device='switch0'
 network.cfg071ec7.vlan='1'
 network.cfg071ec7.ports='2 3 4 5 0t'
 ```
-État actuel du VLAN ID 2 (`@switch_vlan[1]`):
+État actuel ports associés aux réseaux `WAN` et `WAN6` - VLAN ID 2 (`@switch_vlan[1]`):
 ```
 root@th0ma7-router:~# uci show network.@switch_vlan[1]
 network.cfg081ec7=switch_vlan
@@ -149,9 +149,9 @@ uci set firewall.@forwarding[-1].dest='guest'
 ```
 Appliquer les changements:
 ```
-root@OpenWrt|LEDE:~# uci changes firewall
-root@OpenWrt|LEDE:~# uci commit firewall
-root@OpenWrt|LEDE:~# /etc/init.d/firewall restart
+root@openwrt:~# uci changes firewall
+root@openwrt:~# uci commit firewall
+root@openwrt:~# /etc/init.d/firewall restart
 ```
 
 # Point d'accès (AP)
@@ -174,7 +174,7 @@ Dans mon cas j'utilise le modèle TP-Link Archer C2600 à titre de point d'accè
 |        |         |                   |              |          |          |      |    | **TRUNK** |          |
 
 
-État actuel du VLAN ID 1 (`@switch_vlan[0]`):
+État actuel des ports associés au `LAN` - VLAN ID 1 (`@switch_vlan[0]`):
 ```
 root@th0ma7-wifi:~# uci show network.@switch_vlan[0]
 network.cfg071ec7=switch_vlan
@@ -182,7 +182,7 @@ network.cfg071ec7.device='switch0'
 network.cfg071ec7.vlan='1'
 network.cfg071ec7.ports='1 2 3 4 6'
 ```
-État actuel du VLAN ID 2 (`@switch_vlan[1]`):
+État actuel ports associés aux réseaux `WAN` et `WAN6` - VLAN ID 2 (`@switch_vlan[1]`):
 ```
 root@th0ma7-wifi:~# uci show network.@switch_vlan[1]
 network.cfg081ec7=switch_vlan
