@@ -4,7 +4,9 @@ L'objectif de la procédure est de créer un nouveau réseau pour nos visiteurs 
 * Empêcher les périphériques WIFI de se voir mutuellement (option `isolate=1`)
 * Limitation de la bande passante via `sqm` et `bandwidthd` pour ce VLAN en débit et quantité
 
-Personnellement je trouve plus aisé d'utiliser une plage IP complètement différente pour chacun de mes sous réseaux. Il est alors aisé de confirmer l'état des périphériques lorsque l'on en valide la connexion.
+Personnellement je trouve plus aisé d'utiliser une plage IP complètement différente pour chacun de mes sous réseaux. Il est alors facile de confirmer le réseau sous-jascent des périphériques lorsque l'on en valide la connexion.  J'utilise donc:
+* `192.168.80.0/24` pour mon réseau local `LAN`
+* `10.10.80.0/24` pour mon réseau invité `guest`
 
 Références:
 * https://wiki.openwrt.org/doc/recipes/guest-wlan
