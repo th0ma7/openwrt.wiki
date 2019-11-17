@@ -1,7 +1,7 @@
 L'objectif de la procédure est de créer un nouveau réseau pour nos visiteurs nommé `guest` via un VLAN afin d'offrir l'internet à nos visiteurs à la maison tout en limitant les risques de sécurité, virus, partage involontaire de données et surtout avec une limitation de bande passante (pratique avec les amis de nos enfants!). Les grandes lignes sont:
 * Création d’un nouveau VLAN pour un réseau `guest` (visiteurs) ayant accès à l’internet mais à aucun autre périphérique du réseau interne.
-* Association à un interface `wlan0.1` en 2.4ghz et `wlan1.1` 5hgz sur routeur et/ou le point d'accès (AP)
-* Empêcher les périphériques WI-FI de se voir (`option isolate=1`)
+* Création d'un nouveau réseau WIFI offert en 2.4Ghz et 5GHz à partir du point d'accès (AP)
+* Empêcher les périphériques WI-FI de se voir (option `isolate=1`)
 * Limitation de la bande passante via `bandwidthd` et `sqm` pour ce VLAN en débit et quantité
 
 Personnellement je trouve plus aisé d'utiliser une plage IP complètement différente pour chacun de mes sous réseaux. Il est alors aisé de confirmer l'état des périphériques lorsque l'on en valide la connexion.
@@ -157,12 +157,12 @@ root@openwrt:~# /etc/init.d/firewall restart
 # Point d'accès (AP)
 Dans mon cas j'utilise le modèle TP-Link Archer C2600 à titre de point d'accès et il possède deux interfaces: `eth0` et `eth1`:
 * Le routeur principal utilise l'adresse statique `10.10.80.1`
-* Le point d'accès utilise l'adresse statique `10.10.80.2`
+* Le point d'accès **n'a pas d'adresse** sur le réseau `10.10.80.0/24`
 * `CPU (eth0)`: est réservé pour le port identifié `WAN`
 * `CPU (eth1)`: est réservé pour les ports identifiés `LAN1`, `LAN2`, `LAN3`, `LAN4`
 * Le réseau invité `guest` sera établi sur l'interface `eth1` et le VLAN ID 3 : `eth1.3`
-* Le réseau invité `guest` sera rendu disponible sur le Port 4 (`LAN4`) qui reliera notre point d'accès (AP) au routeur principal
-* Le réseau invité `guest` sera rendu disponible en mode exclusif sur le Port 1 (`LAN1`) nous permettant de tester le réseau
+* Le réseau invité `guest` sera rendu disponible sur le Port 4 (`LAN1`) qui reliera notre point d'accès (AP) au routeur principal
+* Le réseau invité `guest` sera rendu disponible en mode exclusif sur le Port 1 (`LAN4`) permettant de tester la connectivité avec un câble réseau
 
 |        |         |                   | Port<br>0    | Port<br>6 | Port<br>4 | Port<br>3 | Port<br>2 | Port<br>1 | Port<br>5   |
 |:------:|:-------:|:-----------------:|:------------:|:--------:|:--------:|:--------:|:--------:|:--------:|:------------:|
