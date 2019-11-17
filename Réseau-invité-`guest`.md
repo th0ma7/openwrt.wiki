@@ -305,26 +305,26 @@ Références:
 * https://www.bufferbloat.net/projects/cerowrt/wiki/Wondershaper_Must_Die/
 * https://www.techrapid.co.uk/openwrt/traffic-shaping-on-openwrt-with-wshaper-on-luci
 
-Installer Smart Queue Management (SQM QOS pourrait avoir été installé préalablement lors de la mise en place de Bell Fibe WAN PPPoE):
+Installer Smart Queue Management:
 ```
-root@OpenWrt|LEDE:~# opkg update
-root@OpenWrt|LEDE:~# opkg install luci-app-sqm
+root@openwrt:~# opkg update
+root@openwrt:~# opkg install luci-app-sqm
 ```
-Retirer la configuration par défaut (si pas déjà fait!):
+Retirer la configuration par défaut:
 ```
 uci del sqm.eth1
 ```
-Allouer 5mbit en amont (sqm:upload), 2mbit en aval (sqm:download):
+Allouer 15 mbit en amont (`sqm.upload`), 2 mbit en aval (`sqm.download`):
 ```
 uci add sqm queue
-uci set sqm.@queue[-1].qdisc='fq_codel'
+uci set sqm.@queue[-1].qdisc='simplest_tbf.qos'
 uci set sqm.@queue[-1].script='simple.qos'
 uci set sqm.@queue[-1].qdisc_advanced='0'
 uci set sqm.@queue[-1].linklayer='none'
 uci set sqm.@queue[-1].enabled='1'
 uci set sqm.@queue[-1].interface='br-guest'
-uci set sqm.@queue[-1].upload='5500'
-uci set sqm.@queue[-1].download='2100'
+uci set sqm.@queue[-1].upload='1500'
+uci set sqm.@queue[-1].download='2500'
 ```
 Appliquer les changements
 ```
@@ -333,8 +333,8 @@ uci commit
 ```
 Activer et redémarrer le service SQM:
 ```
-root@OpenWrt|LEDE:~# /etc/init.d/sqm enable
-root@OpenWrt|LEDE:~# /etc/init.d/sqm restart
+root@openwrt:~# /etc/init.d/sqm enable
+root@openwrt:~# /etc/init.d/sqm restart
 SQM: Starting SQM script: simple.qos on br-guest, in: 2100 Kbps, out: 5500 Kbps
 SQM: simple.qos was started on br-guest successfully
 ```
