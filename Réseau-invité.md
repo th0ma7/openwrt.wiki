@@ -300,6 +300,8 @@ root@poenwrt:~# ip add show br-guest
 ```
 
 # Surveillance du trafic via bandwidthd
+* https://openwrt.org/docs/guide-user/services/network_monitoring/bandwidthd
+
 Par défaut bandwidthd fait l'analyse des paquets uniquement sur l'interface br-lan. Si l'on veut surveiller l'ensemble plusieurs réseaux il faut changer l'interface par défaut par "any" puis ajouter chacun de nos sous-réseaux:
 ```
 uci set bandwidthd.@bandwidthd[0].dev='any'
