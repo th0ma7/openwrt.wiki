@@ -134,25 +134,6 @@ root@openwrt:~# wifi
 ```
 Référence: https://wiki.openwrt.org/doc/uci/wireless
 
-# Utilisation de la bande passante (`bandwidthd`)
-Le logiciel `bandwidthd` permet d'obtenir un sommaire de l'utilisation de notre bande passante telle qu'utilisée par chacun des périphérique sur notre réseau.
-
-On installe bandwidthd:
-```
-root@openwrt:~# opkg install bandwidthd
-```
-Par défaut `bandwidthd` fait l'analyse des paquets uniquement sur l'interface br-lan. Puisque j'utilise un adressage IP différent que celui par défaut je dois changer la plage sous-réseau à surveiller:
-```
-root@openwrt:~# uci set bandwidthd.@bandwidthd[0].subnets='192.168.80.0/24'
-root@openwrt:~# uci commit
-```
-Puis activer par défaut bandwidthd à l'initialisation du routeur et démarrer le démon:
-```
-root@openwrt:~# /etc/init.d/bandwidthd enable
-root@openwrt:~# /etc/init.d/bandwidthd start
-```
-Le résultat est disponible en temps réel à l'adresse de notre routeur tel que http://192.168.80.1/bandwidthd/
-
 # UPnP
 L'abbréviation UPnP signifie “Universal Plug and Play”. L'utilisation de l'UPnP permet aux application d'effectuer la redirection de port via votre routeur automatiquement, vous sauvant du trouble de faire une configuration manuelle.
 ```
