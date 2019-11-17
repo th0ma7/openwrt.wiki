@@ -189,7 +189,7 @@ Retirer la configuration par défaut:
 ```
 uci del sqm.eth1
 ```
-Allouer 15 mbit en amont (`sqm.upload`), 2 mbit en aval (`sqm.download`):
+Allouer 15 mbit en amont (`sqm.upload`), 2.5 mbit en aval (`sqm.download`):
 ```
 uci add sqm queue
 uci set sqm.@queue[-1].qdisc_advanced='0'
@@ -198,7 +198,7 @@ uci set sqm.@queue[-1].enabled='1'
 uci set sqm.@queue[-1].interface='br-guest'
 uci set sqm.@queue[-1].qdisc='fq_codel'
 uci set sqm.@queue[-1].script='simplest_tbf.qos'
-uci set sqm.@queue[-1].upload='1500'
+uci set sqm.@queue[-1].upload='15000'
 uci set sqm.@queue[-1].download='2500'
 ```
 Appliquer les changements
@@ -210,9 +210,8 @@ Activer et redémarrer le service SQM:
 ```
 root@openwrt:~# /etc/init.d/sqm enable
 root@openwrt:~# /etc/init.d/sqm restart
-SQM: Starting SQM script: simplest_tbf.qos on br-guest, in: 2500 Kbps, out: 1500 Kbps
+SQM: Starting SQM script: simplest_tbf.qos on br-guest, in: 2500 Kbps, out: 15000 Kbps
 SQM: Using generic sqm_start_default function.
-SQM: get_burst (by duration): the calculated burst/quantum size of 187 bytes was below the minimum of 1749 bytes.
 SQM: get_burst (by duration): the calculated burst/quantum size of 312 bytes was below the minimum of 1749 bytes.
 SQM: simplest_tbf.qos was started on br-guest successfully
 ```
