@@ -113,14 +113,15 @@ Dans mon cas j'utilise le modèle TP-Link Archer C2600 à titre de point d'accè
 * Le réseau invité `guest` sera rendu disponible sur le Port 4 (`LAN4`) qui reliera notre point d'accès (AP) au routeur principal
 * Le réseau invité `guest` sera rendu disponible en mode exclusif sur le Port 1 (`LAN1`) nous permettant de tester le réseau
 
-|        |         |                   | Port<br>0    | Port<br>1 | Port<br>2 | Port<br>3 | Port<br>4 | Port<br>5   | Port<br>6 |
+|        |         |                   | Port<br>0    | Port<br>6 | Port<br>4 | Port<br>3 | Port<br>2 | Port<br>1 | Port<br>5   |
 |:------:|:-------:|:-----------------:|:------------:|:--------:|:--------:|:--------:|:--------:|:--------:|:------------:|
-| Réseau | VLAN ID | `@switch_vlan[*]` | CPU (`eth0`) | LAN4     | LAN3     | LAN2     | LAN1     | WAN      | CPU (`eth1`) |
-| LAN    | 1       | 0                 | off          | tagged | untagged | untagged | <s>untagged</s><br>off | off      | <s>untagged</s><br>tagged |
-| WAN    | 2       | 1                 | untagged     | off      | off      | off      | off      | untagged | off |
-| WAN6   | 2       | 1                 | untagged     | off      | off      | off      | off      | untagged | off |
-| guest  | 3       | 2 (nouveau)       | off          | tagged | off      | off      | untagged   | off      | tagged |
-|        |         |                   |              |          |          |          | **TRUNK** |          | |
+| Réseau | VLAN ID | `@switch_vlan[*]` | CPU (`eth0`) | CPU (`eth1`) | LAN1     | LAN2     | LAN3     | LAN4     | WAN      |
+| LAN    | 1       | 0                 | off          | untagged | off | untagged | untagged | untagged | off      |
+| WAN    | 2       | 1                 | untagged     | off | off      | off      | off      | off      | untagged |
+| WAN6   | 2       | 1                 | untagged     | off | off      | off      | off      | off      | untagged |
+| guest  | 3       | 2 (nouveau)       | off          | tagged | untagged | off      | off      | tagged   | off      |
+|        |         |                   |              |          |          |      |    | **TRUNK** |          |
+
 
 État actuel du VLAN ID 1 (`@switch_vlan[0]`):
 ```
@@ -152,11 +153,16 @@ uci set network.guest.ip6assign='64'
 uci changes network.guest
 uci commit
 ```
-Désactiver l'accès au réseau local via le port 1 (`LAN1`) et activer l'étiquettage du réseau local sur le CPU (`eth1`) hébergé par le Port 6:
+Désactiver l'accès au réseau local du Port 4 (Luci `LAN1`):
 ```
 uci set network.@switch_vlan[0].ports='1 2 3 6'
 uci changes network
 uci commit
+```
+Redémarrer le réseau:
+<br>**IMPORTANT:** Suivant cette étape la communication avec le routeur principal devrait être encore fonctionnelle:
+```
+root@openwrt:~# /etc/init.d/network restart
 ```
 Créer le nouveau VLAN et l'assigner aux ports:
 * Port 0 (`CPU eth1`, `6t`) représentant le CPU logique de l'interface réseau associé à `eth1`.
@@ -171,7 +177,7 @@ uci show network.@switch_vlan[-1]
 uci changes network
 uci commit
 ```
-Redémarrer les services:
+Redémarrer le réseau:
 ```
 root@openwrt:~# /etc/init.d/network restart
 ```
