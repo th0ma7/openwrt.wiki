@@ -192,6 +192,16 @@ network.cfg081ec7.ports='5 0'
 ```
 
 ## Prise en charge du réseau `guest`
+Créer un interface `guest` non-géré:
+```
+uci delete network.guest
+uci set network.guest=interface
+uci set network.guest.proto='none'
+uci set network.guest.type='bridge'
+uci set network.guest.ifname='eth1.3'
+uci changes network.guest
+uci commit
+```
 Créer les interfaces:
 ```
 uci delete network.guest
