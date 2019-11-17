@@ -174,6 +174,49 @@ root@openwrt:~# uci commit firewall
 root@openwrt:~# /etc/init.d/firewall restart
 ```
 
+## Limitation de la bande passante avec `sqm`
+
+Références:
+* https://www.bufferbloat.net/projects/cerowrt/wiki/Wondershaper_Must_Die/
+* https://www.techrapid.co.uk/openwrt/traffic-shaping-on-openwrt-with-wshaper-on-luci
+
+Installer Smart Queue Management:
+```
+root@openwrt:~# opkg update
+root@openwrt:~# opkg install luci-app-sqm
+```
+Retirer la configuration par défaut:
+```
+uci del sqm.eth1
+```
+Allouer 15 mbit en amont (`sqm.upload`), 2 mbit en aval (`sqm.download`):
+```
+uci add sqm queue
+uci set sqm.@queue[-1].qdisc_advanced='0'
+uci set sqm.@queue[-1].linklayer='none'
+uci set sqm.@queue[-1].enabled='1'
+uci set sqm.@queue[-1].interface='br-guest'
+uci set sqm.@queue[-1].qdisc='fq_codel'
+uci set sqm.@queue[-1].script='simplest_tbf.qos'
+uci set sqm.@queue[-1].upload='1500'
+uci set sqm.@queue[-1].download='2500'
+```
+Appliquer les changements
+```
+uci changes sqm
+uci commit
+```
+Activer et redémarrer le service SQM:
+```
+root@openwrt:~# /etc/init.d/sqm enable
+root@openwrt:~# /etc/init.d/sqm restart
+SQM: Starting SQM script: simplest_tbf.qos on br-guest, in: 2500 Kbps, out: 1500 Kbps
+SQM: Using generic sqm_start_default function.
+SQM: get_burst (by duration): the calculated burst/quantum size of 187 bytes was below the minimum of 1749 bytes.
+SQM: get_burst (by duration): the calculated burst/quantum size of 312 bytes was below the minimum of 1749 bytes.
+SQM: simplest_tbf.qos was started on br-guest successfully
+```
+
 # Point d'accès (AP)
 Dans mon cas j'utilise le modèle TP-Link Archer C2600 à titre de point d'accès et il possède deux interfaces: `eth0` et `eth1`:
 * Le routeur principal utilise l'adresse statique `10.10.80.1`
@@ -297,44 +340,4 @@ root@poenwrt:~# ip add show br-guest
     link/ether ec:08:6b:6a:41:5c brd ff:ff:ff:ff:ff:ff
     inet6 fe80::ee08:6bff:fe6a:415c/64 scope link 
        valid_lft forever preferred_lft forever
-```
-
-# Limitation de la bande passante avec `sqm`
-
-Références:
-* https://www.bufferbloat.net/projects/cerowrt/wiki/Wondershaper_Must_Die/
-* https://www.techrapid.co.uk/openwrt/traffic-shaping-on-openwrt-with-wshaper-on-luci
-
-Installer Smart Queue Management:
-```
-root@openwrt:~# opkg update
-root@openwrt:~# opkg install luci-app-sqm
-```
-Retirer la configuration par défaut:
-```
-uci del sqm.eth1
-```
-Allouer 15 mbit en amont (`sqm.upload`), 2 mbit en aval (`sqm.download`):
-```
-uci add sqm queue
-uci set sqm.@queue[-1].qdisc='simplest_tbf.qos'
-uci set sqm.@queue[-1].script='simple.qos'
-uci set sqm.@queue[-1].qdisc_advanced='0'
-uci set sqm.@queue[-1].linklayer='none'
-uci set sqm.@queue[-1].enabled='1'
-uci set sqm.@queue[-1].interface='br-guest'
-uci set sqm.@queue[-1].upload='1500'
-uci set sqm.@queue[-1].download='2500'
-```
-Appliquer les changements
-```
-uci changes sqm
-uci commit
-```
-Activer et redémarrer le service SQM:
-```
-root@openwrt:~# /etc/init.d/sqm enable
-root@openwrt:~# /etc/init.d/sqm restart
-SQM: Starting SQM script: simple.qos on br-guest, in: 2100 Kbps, out: 5500 Kbps
-SQM: simple.qos was started on br-guest successfully
 ```
