@@ -202,20 +202,6 @@ uci set network.guest.ifname='eth1.3'
 uci changes network.guest
 uci commit
 ```
-Créer les interfaces:
-```
-uci delete network.guest
-uci set network.guest=interface
-uci set network.guest.proto=static
-uci set network.guest.ifname='eth1.3'
-uci set network.guest.type='bridge'
-uci set network.guest.ipaddr=10.10.80.2
-uci set network.guest.netmask=255.255.255.0
-uci set network.guest.broadcast='10.10.80.255'
-uci set network.guest.ip6assign='64'
-uci changes network.guest
-uci commit
-```
 Désactiver l'accès au réseau local du Port 4 (Luci `LAN1`):
 ```
 uci set network.@switch_vlan[0].ports='1 2 3 6'
