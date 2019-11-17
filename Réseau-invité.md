@@ -115,11 +115,11 @@ Dans mon cas j'utilise le modèle TP-Link Archer C2600 à titre de point d'accè
 
 |        |         |                   | Port<br>0    | Port<br>1 | Port<br>2 | Port<br>3 | Port<br>4 | Port<br>5   | Port<br>6 |
 |:------:|:-------:|:-----------------:|:------------:|:--------:|:--------:|:--------:|:--------:|:--------:|:------------:|
-| Réseau | VLAN ID | `@switch_vlan[*]` | CPU (`eth0`) | LAN1     | LAN2     | LAN3     | LAN4     | WAN      | CPU (`eth1`) |
-| LAN    | 1       | 0                 | off          | <s>untagged</s><br>off | untagged | untagged | untagged | off      | <s>untagged</s><br>tagged |
+| Réseau | VLAN ID | `@switch_vlan[*]` | CPU (`eth0`) | LAN4     | LAN3     | LAN2     | LAN1     | WAN      | CPU (`eth1`) |
+| LAN    | 1       | 0                 | off          | tagged | untagged | untagged | <s>untagged</s><br>off | off      | <s>untagged</s><br>tagged |
 | WAN    | 2       | 1                 | untagged     | off      | off      | off      | off      | untagged | off |
 | WAN6   | 2       | 1                 | untagged     | off      | off      | off      | off      | untagged | off |
-| guest  | 3       | 2 (nouveau)       | off          | untagged | off      | off      | tagged   | off      | tagged |
+| guest  | 3       | 2 (nouveau)       | off          | tagged | off      | off      | untagged   | off      | tagged |
 |        |         |                   |              |          |          |          | **TRUNK** |          | |
 
 État actuel du VLAN ID 1 (`@switch_vlan[0]`):
@@ -154,16 +154,19 @@ uci commit
 ```
 Désactiver l'accès au réseau local via le port 1 (`LAN1`) et activer l'étiquettage du réseau local sur le CPU (`eth1`) hébergé par le Port 6:
 ```
-uci set network.@switch_vlan[0].ports='2 3 4 6t'
+uci set network.@switch_vlan[0].ports='1t 2 3 6t'
 uci changes network
 uci commit
 ```
-Créer le nouveau VLAN et l'assigner à aucun port physique pour le moment (mis à part le port 0 représentant le CPU logique et non pas un port physique à proprement parler)
+Créer le nouveau VLAN et l'assigner aux ports:
+* Port 0 (`CPU eth1`, `6t`) représentant le CPU logique de l'interface réseau associé à `eth1`.
+* Port 1 avec étiquettage VLAN (`LAN4`, `1t`)
+* Port 4 sans étiquettage VLAN (`LAN1`, `4`)
 ```
 uci add network switch_vlan
 uci set network.@switch_vlan[-1].device='switch0'
 uci set network.@switch_vlan[-1].vlan='3'
-uci set network.@switch_vlan[-1].ports='1 4t 6t'
+uci set network.@switch_vlan[-1].ports='1t 4 6t'
 uci show network.@switch_vlan[-1]
 uci changes network
 uci commit
