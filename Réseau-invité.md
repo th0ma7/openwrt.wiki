@@ -77,6 +77,26 @@ Redémarrer le service réseau:
 ```
 root@openwrt:~# /etc/init.d/network restart
 ```
+### État final des interfaces:
+```
+root@openwrt~# brctl show
+bridge name	bridge id		STP enabled	interfaces
+br-lan		7fff.647002e29b98	no		eth0.1
+br-guest	7fff.647002e29b98	no		eth0.3
+```
+### État final de l'adressage de l'interface br-guest
+```
+root@poenwrt:~# ip add show br-guest
+19: br-guest: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP qlen 1000
+    link/ether 64:70:02:e2:9b:98 brd ff:ff:ff:ff:ff:ff
+    inet 10.10.80.1/24 brd 10.10.80.255 scope global br-guest
+       valid_lft forever preferred_lft forever
+    inet6 fd44:70b7:27d7:10::1/64 scope global 
+       valid_lft forever preferred_lft forever
+    inet6 fe80::6670:2ff:fee2:9b98/64 scope link 
+       valid_lft forever preferred_lft forever
+```
+## Service DHCP
 On y configure un service de DHCP:
 * Début de la plage DHCP à 20, fin à 29, 10 adresses max `(limit='10')`
 * Durée limitée du bail à 1h
@@ -94,7 +114,6 @@ uci set dhcp.guest.ra='server'
 uci changes dhcp.guest
 uci commit
 ```
-
 **OPTIONNEL:** Forcer la passerelle et faire pointer la résolution DNS des clients vers google (ou autre):
 ```
 uci set dhcp.guest.dhcp_option='3,10.10.80.1'
@@ -108,7 +127,6 @@ root@openwrt:~# /etc/init.d/dnsmasq restart
 ```
 
 ## Configuration du pare-feu
-
 Créer une zone guest:
 ```
 uci add firewall zone
@@ -261,365 +279,57 @@ On redémarre le réseau sans-fil:
 ```
 root@openwrt:~# wifi reload
 ```
+### État final des interfaces:
+```
+root@openwrt~# brctl show
+bridge name	bridge id		STP enabled	interfaces
+br-lan		7fff.ec086b6a415c	no		eth1
+							wlan1
+							wlan0
+br-guest	7fff.ec086b6a415c	no		eth1.3
+							wlan0-1
+							wlan1-1
+```
+### État final de l'adressage de l'interface br-guest
+```
+root@poenwrt:~# ip add show br-guest
+49: br-guest: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP qlen 1000
+    link/ether ec:08:6b:6a:41:5c brd ff:ff:ff:ff:ff:ff
+    inet6 fe80::ee08:6bff:fe6a:415c/64 scope link 
+       valid_lft forever preferred_lft forever
+```
 
 # Surveillance du trafic via bandwidthd
-
 Par défaut bandwidthd fait l'analyse des paquets uniquement sur l'interface br-lan. Si l'on veut surveiller l'ensemble plusieurs réseaux il faut changer l'interface par défaut par "any" puis ajouter chacun de nos sous-réseaux:
-
+```
 uci set bandwidthd.@bandwidthd[0].dev='any'
 uci add_list bandwidthd.@bandwidthd[0].subnets='10.10.80.1/24'
 uci commit
-
+```
 Puis redémarrer le démon bandwidthd:
-
-root@OpenWrt|LEDE:~# /etc/init.d/bandwidthd restart
-
-Le résultat est disponible en temps réel à l'adresse de notre routeur tel que http://192.168.80.1/bandwidthd/
-État final
-Association des interfaces wlan et eth à l'interface br-guest
-
-root@OpenWrt|LEDE:~# brctl show
-bridge name     bridge id               STP enabled     interfaces
-br-lan          7fff.647002e29b98       no              eth0.1
-                                                        wlan0
-br-bell         7fff.647002e29b98       no              eth0.2
-br-guest        7fff.647002e29b98       no              eth0.3
-                                                        wlan0-1
-
-État de l'adressage de l'interface br-guest
-
-root@OpenWrt|LEDE:~# ip add show br-guest
-7: br-guest: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default 
-    link/ether 64:70:02:e2:9b:98 brd ff:ff:ff:ff:ff:ff
-    inet 10.10.80.1/24 brd 10.10.80.255 scope global br-guest
-       valid_lft forever preferred_lft forever
-    inet6 fd9b:4079:ea72::1/60 scope global noprefixroute 
-       valid_lft forever preferred_lft forever
-    inet6 fe80::6670:2ff:fee2:9b98/64 scope link 
-       valid_lft forever preferred_lft forever
-
-État final des tables de configurations
-
-VLAN ID
-	
-
-Bridge
-	
-
-@interface[?]
-	
-
-name
-	
-
-device
-	
-
-IP
-	
-
-@switch_vlan[?]
-
--
-	
-
--
-	
-
-@interface[0]
-	
-
-loopback
-	
-
-lo
-	
-
-127.0.0.1
-	
-
--
-
-1
-	
-
-br-lan
-	
-
-@interface[1]
-	
-
-lan
-	
-
-eth0.1
-	
-
-192.168.80.1
-	
-
-@switch_vlan[0]
-
-35
-	
-
--
-	
-
-@interface[2]
-	
-
-wan
-	
-
-eth0.35
-	
-
-PPPoE
-	
-
-@switch_vlan[1]
-
-2
-	
-
-br-bell
-	
-
-@interface[3]
-	
-
-bell
-	
-
-eth0.2
-	
-
-192.168.2.1
-	
-
-@switch_vlan[2]
-
-3
-	
-
-br-guest
-	
-
-@interface[4]
-	
-
-guest
-	
-
-eth0.3
-	
-
-10.10.80.1
-	
-
-@switch_vlan[3]
-Assignation des ports physiques
-
-	
-
-	
-
-	
-
-WAN
-	
-
-	
-
-	
-
-	
-
-	
-
-	
-
-bell
-	
-
-Trunk
-	
-
-LAN
-	
-
-Réseau
-	
-
-VLAN ID
-	
-
-Port 0
-(CPU)
-	
-
-Port 1
-	
-
-Port 2
-	
-
-Port 3
-	
-
-Port 4
-	
-
-Port 5
-	
-
-Port 6
-
-lan
-	
-
-1
-	
-
-tagged
-	
-
-off
-	
-
-untagged
-	
-
-untagged
-	
-
-untagged
-	
-
-untagged
-	
-
--
-
-wan
-	
-
-35
-	
-
-tagged
-	
-
-tagged
-	
-
-tagged
-	
-
-off
-	
-
-off
-	
-
-off
-	
-
--
-
-bell
-	
-
-2
-	
-
-tagged
-	
-
-untagged
-	
-
-off
-	
-
-off
-	
-
-off
-	
-
-off
-	
-
--
-
-guest
-	
-
-3
-	
-
-tagged
-	
-
-off
-	
-
-off
-	
-
-off
-	
-
-off
-	
-
-off
-	
-
--
-Réseau WI-FI
-
-Pour le réseau guest je propose par défaut du sans-fil en 2.4Ghz uniquement (radio0) avec les caractéristiques suivantes:
-
-    Utilise le même SSID que LAN avec l'ajout de “-guest”
-    Utilise à titre de mot de passe quelque chose de simple pour tous tel qu'un code postal, numéro de téléphone, adresse (facile pour tous de s'en souvenir!)
-    Empêche les périphériques connectés de se voir mutuellement (option isolate=1)
-
-uci add wireless wifi-iface
-uci set wireless.@wifi-iface[-1].device=radio0
-uci set wireless.@wifi-iface[-1].mode=ap
-uci set wireless.@wifi-iface[-1].network=guest
-uci set wireless.@wifi-iface[-1].encryption=psk2
-uci set wireless.@wifi-iface[-1].isolate=1
-uci set wireless.@wifi-iface[-1].ssid=<SSID>-guest
-uci set wireless.@wifi-iface[-1].key='<#PHONE>'
-uci changes wireless.@wifi-iface[-1]
-uci commit wireless
-
-On redémarre le réseau sans-fil:
-
-root@OpenWrt|LEDE:~# wifi reload
-
-Limitation de la bande passante
+```
+root@openwrt:~# /etc/init.d/bandwidthd restart
+```
+Le résultat est disponible en temps réel à l'adresse de notre routeur principal:
+* http://192.168.80.1/bandwidthd/
+
+# Limitation de la bande passante
 
 Références:
-
-    https://www.bufferbloat.net/projects/cerowrt/wiki/Wondershaper_Must_Die/
-    https://www.techrapid.co.uk/openwrt/traffic-shaping-on-openwrt-with-wshaper-on-luci
+* https://www.bufferbloat.net/projects/cerowrt/wiki/Wondershaper_Must_Die/
+* https://www.techrapid.co.uk/openwrt/traffic-shaping-on-openwrt-with-wshaper-on-luci
 
 Installer Smart Queue Management (SQM QOS pourrait avoir été installé préalablement lors de la mise en place de Bell Fibe WAN PPPoE):
-
+```
 root@OpenWrt|LEDE:~# opkg update
 root@OpenWrt|LEDE:~# opkg install luci-app-sqm
-
+```
 Retirer la configuration par défaut (si pas déjà fait!):
-
+```
 uci del sqm.eth1
-
+```
 Allouer 5mbit en amont (sqm:upload), 2mbit en aval (sqm:download):
-
+```
 uci add sqm queue
 uci set sqm.@queue[-1].qdisc='fq_codel'
 uci set sqm.@queue[-1].script='simple.qos'
@@ -629,15 +339,16 @@ uci set sqm.@queue[-1].enabled='1'
 uci set sqm.@queue[-1].interface='br-guest'
 uci set sqm.@queue[-1].upload='5500'
 uci set sqm.@queue[-1].download='2100'
-
+```
 Appliquer les changements
-
+```
 uci changes sqm
 uci commit
-
+```
 Activer et redémarrer le service SQM:
-
+```
 root@OpenWrt|LEDE:~# /etc/init.d/sqm enable
 root@OpenWrt|LEDE:~# /etc/init.d/sqm restart
 SQM: Starting SQM script: simple.qos on br-guest, in: 2100 Kbps, out: 5500 Kbps
 SQM: simple.qos was started on br-guest successfully
+```
