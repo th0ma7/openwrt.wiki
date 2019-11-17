@@ -222,7 +222,7 @@ uci set network.guest.ifname='eth1.3'
 uci changes network.guest
 uci commit
 ```
-Désactiver l'accès au réseau local du Port 4 (Luci `LAN1`):
+Désactiver l'accès au réseau local du Port 4 (`LAN1`):
 ```
 uci set network.@switch_vlan[0].ports='1 2 3 6'
 uci changes network
