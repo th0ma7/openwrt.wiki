@@ -188,6 +188,7 @@ Effectuer un test de vitesse chez notre fournisseur de service et faire un ratio
 Vitesse maximale obtenue:
 * Amont: 67 Mbps équivaut à 67000 Kbit.
 * Aval: 10.6 Mbit équivaut à 10600 Kbit.
+
 Paramétrisation SQM:
 * Amont (`sqm.upload`): 67000 * 97% = 65000
 * Aval (`sqm.download`): 10600 * 97% = 10000
