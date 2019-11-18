@@ -165,6 +165,7 @@ upnpd.config.enabled='1'
 ```
 
 Références:
+* https://openwrt.org/docs/guide-user/firewall/upnp/miniupnpd
 * http://www.note.id.lv/2013/12/enable-upnp-on-openwrt.html
 * https://wiki.openwrt.org/doc/howto/upnp
 * https://www.howtogeek.com/122487/htg-explains-is-upnp-a-security-risk/
