@@ -143,10 +143,12 @@ root@openwrt:~# /etc/init.d/miniupnpd enable
 root@openwrt:~# /etc/init.d/miniupnpd start
 root@openwrt:~# /etc/init.d/firewall restart
 ```
-La configuration par défaut d'OpenWRT|LEDE active le protocole UPnP uniquement sur votre interface LAN. Ainsi si vous faites confiance à l'ensemble des périphériques de votre réseau l'utilisation de l'UPnP est en soi sécuritaire. À noter que la configuration initiale est changée avec la version LEDE 17.01.3 et le secure_mode est actif par défaut. Il est requis d'activer les services via l'interface ou en ligne de commande:
+La configuration par défaut d'OpenWRT active le protocole UPnP uniquement sur votre interface LAN.  À noter que la configuration initiale active le `secure_mode` par défaut. Par contre il est requis de définir l'interface interne `lan` et externe `wan` puis d'activer le service:
 ```
-root@openwrt:~# uci set upnpd.config.enabled=1
-root@openwrt:~# uci commit
+uci set upnpd.config.external_iface='wan'
+uci set upnpd.config.internal_iface='lan'
+uci set upnpd.config.enabled=1
+uci commit
 ```
 La configuration finale par défaut:
 ```
@@ -155,6 +157,7 @@ upnpd.config=upnpd
 upnpd.config.download='1024'
 upnpd.config.upload='512'
 upnpd.config.internal_iface='lan'
+upnpd.config.external_iface='wan'
 upnpd.config.port='5000'
 upnpd.config.upnp_lease_file='/var/upnp.leases'
 upnpd.config.uuid='xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
