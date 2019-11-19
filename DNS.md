@@ -43,12 +43,24 @@ NOUVEAU:
 uci set unbound.@unbound[0].luci_expanded='1'
 uci set unbound.@unbound[0].extended_luci='1'
 ```
-Ajouter une zone forward^!^:
+Ajouter une zone "forward":
 ```
-forward-zone:
-  name: "."
-  forward-addr: 9.9.9.9@853        # quad9.net 
-  forward-addr: 146.185.167.43@853 # securedns.eu Europe
-  forward-addr: 89.233.43.71@853   # unicast.censurfridns.dk Europe
-  forward-ssl-upstream: yes
+uci add unbound zone
+uci set unbound.@zone[1].enabled='0'
+uci set unbound.@zone[1].fallback='1'
+uci set unbound.@zone[1].resolv_conf='1'
+uci set unbound.@zone[1].zone_type='forward_zone'
+uci set unbound.@zone[1].tls_upstream='1'
+uci set unbound.@zone[1].zone_name='.'
+uci add_list unbound.@zone[1].zone_name='arpa.'
+uci add_list unbound.@zone[1].zone_name='in-addr.arpa.'
+uci add_list unbound.@zone[1].zone_name='ip6.arpa.'
+uci set unbound.@zone[1].server='2620:fe::fe@853#dns.quad9.net'
+uci add_list unbound.@zone[1].server='9.9.9.9@853#dns.quad9.net'
+uci add_list unbound.@zone[1].server='2620:fe::9@853#dns.quad9.net'
+uci add_list unbound.@zone[1].server='149.112.112.112@853#dns.quad9.net'
+uci add_list unbound.@zone[1].server='2606:4700:4700::1111@853#cloudflare-dns.com'
+uci add_list unbound.@zone[1].server='1.1.1.1@853#cloudflare-dns.com'
+uci add_list unbound.@zone[1].server='2606:4700:4700::1001@853#cloudflare-dns.com'
+uci add_list unbound.@zone[1].server='1.0.0.1@853#cloudflare-dns.com'
 ```
