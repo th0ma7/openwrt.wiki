@@ -33,30 +33,15 @@ root@openwrt:~# opkg remove dnsmasq
 ```
 Mettre en place les configurations de base:
 ```
-cat /etc/config/unbound 
-
-config unbound
-	option add_extra_dns '0'
-	option add_local_fqdn '1'
-	option add_wan_fqdn '1'
-	option dhcp4_slaac6 '1'
-	option dns64 '0'
-	option domain 'lan'
-	option domain_type 'static'
-	option edns_size '1280'
-	option hide_binddata '1'
-	option listen_port '53'
-	option localservice '1'
-	option manual_conf '0'
-	option resource 'small'
-	option root_age '9'
-	option ttl_min '120'
-	option unbound_control '1'
-	option enabled '1'
-	option protocol 'ip4_only'
-	option luci_expanded '1'
-	option extended_luci '1'
-	option extended_stats '0'
+PROPOSÉ:
+uci set unbound.@unbound[0].dhcp4_slaac6='1'
+uci set unbound.@unbound[0].resource='small'
+uci set unbound.@unbound[0].unbound_control='1'
+uci set unbound.@unbound[0].enabled='1'
+uci set unbound.@unbound[0].protocol='ip4_only'
+NOUVEAU:
+uci set unbound.@unbound[0].luci_expanded='1'
+uci set unbound.@unbound[0].extended_luci='1'
 ```
 Ajouter une zone forward^!^:
 ```
