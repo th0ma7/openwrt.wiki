@@ -55,12 +55,18 @@ uci set unbound.@zone[-1].zone_name='.'
 uci add_list unbound.@zone[-1].zone_name='arpa.'
 uci add_list unbound.@zone[-1].zone_name='in-addr.arpa.'
 uci add_list unbound.@zone[-1].zone_name='ip6.arpa.'
-uci set unbound.@zone[-1].server='2620:fe::fe@853#dns.quad9.net'
-uci add_list unbound.@zone[-1].server='9.9.9.9@853#dns.quad9.net'
-uci add_list unbound.@zone[-1].server='2620:fe::9@853#dns.quad9.net'
-uci add_list unbound.@zone[-1].server='149.112.112.112@853#dns.quad9.net'
-uci add_list unbound.@zone[-1].server='2606:4700:4700::1111@853#cloudflare-dns.com'
-uci add_list unbound.@zone[-1].server='1.1.1.1@853#cloudflare-dns.com'
-uci add_list unbound.@zone[-1].server='2606:4700:4700::1001@853#cloudflare-dns.com'
-uci add_list unbound.@zone[-1].server='1.0.0.1@853#cloudflare-dns.com'
+```
+Intégrer les serveurs primaires/secondaires IPv6 et IPv4 de quad9.net:
+```
+uci set unbound.@zone[-1].server='2620:fe::fe@853'
+uci add_list unbound.@zone[-1].server='9.9.9.9@853'
+uci add_list unbound.@zone[-1].server='2620:fe::9@853'
+uci add_list unbound.@zone[-1].server='149.112.112.112@853'
+```
+OPTIONNEL: Il est possible d'en ajouter d'autres si désiré (ex: cloudflare-dns.com):
+```
+uci add_list unbound.@zone[-1].server='2606:4700:4700::1111@853'
+uci add_list unbound.@zone[-1].server='1.1.1.1@853'
+uci add_list unbound.@zone[-1].server='2606:4700:4700::1001@853'
+uci add_list unbound.@zone[-1].server='1.0.0.1@853'
 ```
