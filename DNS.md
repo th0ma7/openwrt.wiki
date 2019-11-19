@@ -16,7 +16,7 @@ Références:
 Installer `unbound`:
 ```
 root@openwrt:~# opkg update
-root@openwrt:~# opkg install unbound-daemon unbound-control luci-app-unbound luci-i18n-unbound-fr
+root@openwrt:~# opkg install unbound-daemon unbound-control luci-app-unbound luci-i18n-unbound-fr ca-bundle
 ```
 Si besoin de désinstaller:
 ```
