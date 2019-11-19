@@ -2,10 +2,20 @@ EN COUR DE RÉDACTION
 
 Par défaut OpenWRT utilise `dnsmasq` pour le service de base et de redirection.  Pour des raisons de performance, de risques de piratage, de fiabilité ou autres il peut parfois s'avérer intéressant d'utiliser un résolveur récursif tel que `unbound`.
 
-Info DNS:
+La solution proposé consiste à configurer `unbound` de sorte que:
+1. Écouter aux requêtes sur le port 53535 plutôt que 53
+2. Rediriger les requêtes en mode TLS vers les serveurs DNS de notre choix (ex: quad9.net)
+Ensuite il s'agit d'ajuster `dnsmasq` afin de:
+3. Résoudre les adresses locales à notre réseau
+4. Faire pointer vers `unbound` pour les requêtes externes
+
+Options de services DNS:
 * https://www.opendns.com/
 * https://blog.cloudflare.com/dns-resolver-1-1-1-1/
 * https://www.lifewire.com/free-and-public-dns-servers-2626062
+
+Options `uci` de `unbound`:
+* https://github.com/openwrt/packages/blob/openwrt-19.07/net/unbound/files/README.md
 
 Références:
 * https://openwrt.org/docs/guide-user/services/dns/unbound
@@ -18,7 +28,7 @@ Installer `unbound`:
 root@openwrt:~# opkg update
 root@openwrt:~# opkg install unbound-daemon unbound-control luci-app-unbound luci-i18n-unbound-fr ca-bundle
 ```
-Si besoin de désinstaller:
+_Si besoin de désinstaller (19.07):_
 ```
 root@th0ma7-router:~# opkg remove luci-i18n-unbound-fr luci-app-unbound unbound-control unbound-daemon unbound-daemon-heavy libunbound-heavy libevent2-pthreads7 libevent2-7 libevent2-core7 
 ```
@@ -27,27 +37,14 @@ Installer la vesrion complète de `odhcpd`:
 root@openwrt:~# opkg remove odhcpd-ipv6only
 root@openwrt:~# opkg install odhcpd
 ```
-Retirer `dnsmasq`:
+Configurer `unbound` adin d'écouter aux requêtes sur le port 53535:
 ```
-root@openwrt:~# opkg remove dnsmasq
+uci set unbound.@unbound[0].listen_port='53535'
 ```
-Ajustement des configurations de base:
-
-Passer en revue les options d'ici...
-* https://github.com/openwrt/packages/blob/openwrt-19.07/net/unbound/files/README.md
-
-Reste des options que j'ai trouvé d'aileurs différentes que celles par défaut:
-```
-uci set unbound.@unbound[0].dhcp4_slaac6='1'       ********
-uci set unbound.@unbound[0].protocol='ip4_only'    ********
-uci set unbound.@unbound[0].resource='small'
-uci set unbound.@unbound[0].unbound_control='1'
-uci set unbound.@unbound[0].enabled='1'
-```
-Ajouter une zone "forward":
+Ajouter et activer une nouvelle zone "forward":
 ```
 uci add unbound zone
-uci set unbound.@zone[-1].enabled='0'
+uci set unbound.@zone[-1].enabled='1'
 uci set unbound.@zone[-1].fallback='1'
 uci set unbound.@zone[-1].resolv_conf='1'
 uci set unbound.@zone[-1].zone_type='forward_zone'
@@ -70,4 +67,13 @@ uci add_list unbound.@zone[-1].server='2606:4700:4700::1111@853'
 uci add_list unbound.@zone[-1].server='1.1.1.1@853'
 uci add_list unbound.@zone[-1].server='2606:4700:4700::1001@853'
 uci add_list unbound.@zone[-1].server='1.0.0.1@853'
+```
+Valider les changements:
+```
+uci changes unbound
+```
+Activer et redémarrer le service
+```
+root@openwrt:~# /etc/init.d/unbound enable
+root@openwrt:~# /etc/init.d/unbound start
 ```
