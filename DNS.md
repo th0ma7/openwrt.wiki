@@ -31,17 +31,18 @@ Retirer `dnsmasq`:
 ```
 root@openwrt:~# opkg remove dnsmasq
 ```
-Mettre en place les configurations de base:
+Ajustement des configurations de base:
+
+Passer en revue les options d'ici...
+* https://github.com/openwrt/packages/blob/openwrt-19.07/net/unbound/files/README.md
+
+Reste des options que j'ai trouvé d'aileurs différentes que celles par défaut:
 ```
-PROPOSÉ:
-uci set unbound.@unbound[0].dhcp4_slaac6='1'
+uci set unbound.@unbound[0].dhcp4_slaac6='1'       ********
+uci set unbound.@unbound[0].protocol='ip4_only'    ********
 uci set unbound.@unbound[0].resource='small'
 uci set unbound.@unbound[0].unbound_control='1'
 uci set unbound.@unbound[0].enabled='1'
-uci set unbound.@unbound[0].protocol='ip4_only'
-NOUVEAU:
-uci set unbound.@unbound[0].luci_expanded='1'
-uci set unbound.@unbound[0].extended_luci='1'
 ```
 Ajouter une zone "forward":
 ```
