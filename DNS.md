@@ -5,6 +5,7 @@ Par défaut OpenWRT utilise `dnsmasq` pour le service de base et de redirection.
 La solution proposé consiste à configurer `unbound` de sorte que:
 1. Écouter aux requêtes sur le port 53535 plutôt que 53
 2. Rediriger les requêtes en mode TLS vers les serveurs DNS de notre choix (ex: quad9.net)
+
 Ensuite il s'agit d'ajuster `dnsmasq` afin de:
 3. Résoudre les adresses locales à notre réseau
 4. Faire pointer vers `unbound` pour les requêtes externes
