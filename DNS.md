@@ -7,8 +7,8 @@ La solution proposé consiste à configurer `unbound` de sorte que:
 2. Rediriger les requêtes en mode TLS vers les serveurs DNS de notre choix (ex: quad9.net)
 
 Ensuite il s'agit d'ajuster `dnsmasq` afin de:
-3. Résoudre les adresses locales à notre réseau
-4. Faire pointer vers `unbound` pour les requêtes externes
+1. Résoudre les adresses locales à notre réseau
+2. Faire pointer vers `unbound` pour les requêtes externes
 
 Options de services DNS:
 * https://www.opendns.com/
