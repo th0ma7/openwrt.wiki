@@ -70,7 +70,11 @@ Activer et redémarrer le service
 root@openwrt:~# /etc/init.d/unbound enable
 root@openwrt:~# /etc/init.d/unbound start
 ```
+Tester le service à partir d'un client:
+```
+$ dig @192.168.80.1:2053 google.com
 
+```
 Options `uci` de `unbound`:
 * https://github.com/openwrt/packages/blob/openwrt-19.07/net/unbound/files/README.md
 
