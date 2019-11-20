@@ -3,7 +3,7 @@ EN COUR DE RÉDACTION
 Par défaut OpenWRT utilise `dnsmasq` pour le service de base et de redirection.  Pour des raisons de performance, de risques de piratage, de fiabilité ou autres il peut parfois s'avérer intéressant d'utiliser un résolveur récursif tel que `unbound`.
 
 La solution proposé consiste à configurer `unbound` de sorte que:
-1. Écouter aux requêtes sur le port 53535 plutôt que 53
+1. Écouter aux requêtes sur le port 5353 plutôt que 53
 2. Rediriger les requêtes en mode TLS vers les serveurs DNS de notre choix (ex: quad9.net)
 
 Ensuite il s'agit d'ajuster `dnsmasq` afin de:
@@ -38,9 +38,9 @@ Installer la vesrion complète de `odhcpd`:
 root@openwrt:~# opkg remove odhcpd-ipv6only
 root@openwrt:~# opkg install odhcpd
 ```
-Configurer `unbound` adin d'écouter aux requêtes sur le port 53535:
+Configurer `unbound` adin d'écouter aux requêtes sur le port 5353:
 ```
-uci set unbound.@unbound[0].listen_port='53535'
+uci set unbound.@unbound[0].listen_port='5353'
 ```
 Ajouter et activer une nouvelle zone "forward":
 ```
