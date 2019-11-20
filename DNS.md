@@ -70,12 +70,9 @@ Activer et redémarrer le service
 root@openwrt:~# /etc/init.d/unbound enable
 root@openwrt:~# /etc/init.d/unbound start
 ```
-Tester le service à partir d'un client:
+Tester la résolution DNS à partir d'un client:
 ```
-$ dig @192.168.80.1:5453 google.com
-; <<>> DiG 9.11.5-P4-5.1ubuntu2-Ubuntu <<>> @192.168.80.1 -p5453 google.com
-; (1 server found)
-;; global options: +cmd
+$ dig @192.168.80.1 -p5453 -t A +noall +answer www.google.com
 ;; connection timed out; no servers could be reached
 ```
 Crash de unbound:
@@ -96,6 +93,25 @@ Installer `stubby`:
 ```
 # root@openwrt:~# opkg install stubby
 ```
+Permettre au réseau local d'accéder au service DNS:
+```
+uci add_list stubby.global.listen_address='192.168.80.1@5453'
+```
+Valider et appliquer les changements
+```
+uci changes stubby
+uci commit
+```
+Redémarrer le service pour que les changements prennent effet:
+```
+root@th0ma7-router:/etc/config# /etc/init.d/stubby restart
+```
+Tester la résolution DNS à partir d'un client:
+```
+$ dig @192.168.80.1 -p5453 -t A +noall +answer www.google.com
+www.google.com.		186	IN	A	172.217.13.132
+```
+
 Références:
 https://github.com/openwrt/packages/blob/master/net/stubby/files/README.md
 
