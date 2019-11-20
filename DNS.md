@@ -26,6 +26,10 @@ Permettre au réseau local d'accéder au service DNS:
 ```
 uci add_list stubby.global.listen_address='192.168.80.1@5453'
 ```
+Activer les journaux `*.crit` et plus (problème avec canal `*.err`):
+```
+uci set stubby.global.log_level='2'
+```
 Valider et appliquer les changements
 ```
 uci changes stubby
