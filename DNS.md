@@ -9,8 +9,10 @@ La solution proposé consiste à configurer `stubby` de sorte que:unbound
 2. Rediriger les requêtes en mode TLS vers les serveurs DNS de notre choix (ex: quad9.net)
 
 Ensuite il s'agit d'ajuster `dnsmasq` afin de:
-1. Résoudre les adresses locales à notre réseau directement
+1. Résoudre nativement via `dnsmasq` les adresses locales à notre réseau local
 2. Faire pointer `dnsmasq` vers `stubby` pour toutes les autres requêtes
+
+**OPTIONNEL:** Pour terminer activer DNSSEC
 
 # `stubby`
 Par défaut utilise les service DNS de cloudflare-dns.com.  La configuration peut cependant être adaptée pour utiliser quad9.net ou autres:
@@ -74,3 +76,19 @@ www.google.com.		131	IN	A	172.217.13.100
 
 Références:
 * https://openwrt.org/docs/guide-user/base-system/dhcp_configuration
+
+# DNSSEC
+Avec la combinaison de stubby+dnsmasq la portion DNSSEC peut être exécutée à l'une ou l'autre de ces 2x couches DNS.  J'ai opté pour configurer `stubby` afin d'effecuter la validation DNSSEC avec `dnsmasq` servant de proxy afin de retransmettre les données DNSSEC aux clients.  Voir excellent guide complet à cet effet:
+* https://github.com/openwrt/packages/blob/master/net/stubby/files/README.md
+
+Pour ce faire il faut tout d'abord remplacer le paquet `dnsmasq` par sa version complète `dnsmasq-full`:
+root@openwrt:~# opkg install dnsmasq-full --download-only && opkg remove dnsmasq && opkg install dnsmasq-full --cache . && rm *.ipk
+
+ERREUR: Télécharge le paquet mais ne peut poursuivre (et `dnsmasq` de base demeure installé et fonctionnel):
+```
+Downloading http://downloads.openwrt.org/releases/19.07.0-rc1/packages/mips_24kc/base/dnsmasq-full_2.80-14_mips_24kc.ipk
+Collected errors:
+ * satisfy_dependencies_for: Cannot satisfy the following dependencies for dnsmasq-full:
+ * 	kernel (= 4.14.151-1-342af9e4f67b3447c53216ab8e3b12a1)
+ * opkg_install_cmd: Cannot install package dnsmasq-full.
+```
