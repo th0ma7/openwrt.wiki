@@ -32,7 +32,7 @@ root@openwrt:~# opkg install odhcpd
 ```
 Configurer `unbound` adin d'écouter aux requêtes sur le port 5353:
 ```
-uci set unbound.@unbound[0].listen_port='5353'
+uci set unbound.@unbound[0].listen_port='2053'
 ```
 Ajouter et activer une nouvelle zone "forward":
 ```
@@ -84,7 +84,7 @@ Ajuster `dnsmasq` afin de:
 2. Faire pointer vers `unbound` pour les requêtes externes
 ```
 uci set dhcp.@dnsmasq[0].noresolv='1'
-uci set dhcp.@dnsmasq[0].server='127.0.0.1#5353'
+uci set dhcp.@dnsmasq[0].server='127.0.0.1#2053'
 ```
 Valider et appliquer les changements:
 ```
@@ -94,6 +94,12 @@ uci commit dhcp
 Redémarrer le service `dnsmqsq` afin de prendre en charge les chagements:
 ```
 root@openwrt:~# /etc/init.d/dnsmasq restart
+udhcpc: started, v1.30.1
+udhcpc: sending discover
+udhcpc: no lease, failing
+udhcpc: started, v1.30.1
+udhcpc: sending discover
+udhcpc: no lease, failing
 ```
 
 Références:
