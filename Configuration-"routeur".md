@@ -1,7 +1,13 @@
 La configuration proposée qui suit a pour but de mettre en place quelques configurations de base sur votre routeur OpenWRT.
 
+# Luci SSL et Français
+Je débute par rendre disponible Luci en SSL et en français
+```
+root@openwrt:~# opkg install luci-ssl luci-i18n-base-fr
+```
+
 # Nom de machine (`hostname`)
-La première modification que j'effectue est d'assigner un nom au périphérique:
+Ensuite la première modification que j'effectue est d'assigner un nom au périphérique:
 ```
 root@openwrt:~# uci set system.@system[0].hostname=th0ma7-router
 root@openwrt:~# uci commit system
