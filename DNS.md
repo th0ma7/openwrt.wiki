@@ -86,5 +86,15 @@ Ajuster `dnsmasq` afin de:
 uci set dhcp.@dnsmasq[0].noresolv='1'
 uci set dhcp.@dnsmasq[0].server='127.0.0.1#5353'
 ```
+Valider et appliquer les changements:
+```
+uci changes dhcp
+uci commit dhcp
+```
+Redémarrer le service `dnsmqsq` afin de prendre en charge les chagements:
+```
+root@openwrt:~# /etc/init.d/dnsmasq restart
+```
+
 Références:
 * https://openwrt.org/docs/guide-user/base-system/dhcp_configuration
