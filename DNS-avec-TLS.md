@@ -2,7 +2,7 @@ EN COUR DE RÉDACTION
 
 Par défaut OpenWRT utilise `dnsmasq` pour le service de base et de redirection.  Pour des raisons de performance, de risques de piratage, de fiabilité ou autres il peut parfois s'avérer intéressant d'utiliser un résolveur récursif tel que `unbound` ou `stubby`.
 
-Personnellement je recommande d'utiliser `stubby` puisqu'il utilise moins d'espace sur des routeurs dont la capacité de stockage est réduite.  De plus il s'avère que `unbound` crash au démarrage et est passablement plus compliqué à configurer.  En comparaison `stubby` est fort simple d'utilisation et entièrement compatible `uci` afin d'y gérer sa configuration.
+Personnellement je recommande d'utiliser `stubby` puisqu'il utilise moins d'espace sur des routeurs dont la capacité de stockage est réduite.  De plus il s'avère que `unbound` crash au démarrage et est passablement plus compliqué à configurer.  En comparaison `stubby` est fort simple d'utilisation et entièrement compatible `uci` au niveau de la gestion de sa configuration.
 
 La solution proposé consiste à configurer `stubby` de sorte que:unbound
 1. Écouter aux requêtes sur le port 5453 plutôt que 53
