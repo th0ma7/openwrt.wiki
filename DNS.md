@@ -20,6 +20,7 @@ Options `uci` de `unbound`:
 
 Références:
 * https://openwrt.org/docs/guide-user/services/dns/unbound
+* https://medium.com/@rahlquist/dns-over-tls-with-serialized-queries-from-dnsmasq-passed-to-unbound-on-openwrt-18-6-02-e7c5cc80e008
 * https://forum.openwrt.org/t/quad9-dns-encryption/9420/14
 * https://forums.torguard.net/index.php?/topic/1426-lede-openwrt-proper-setup-for-new-native-unbound-dns-over-tls-feature-starting-with-unbound-171/
 
