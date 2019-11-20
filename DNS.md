@@ -23,7 +23,7 @@ root@openwrt:~# opkg install unbound-daemon unbound-control luci-app-unbound luc
 ```
 _Si besoin de désinstaller (19.07):_
 ```
-root@th0ma7-router:~# opkg remove luci-i18n-unbound-fr luci-app-unbound unbound-control unbound-daemon unbound-daemon-heavy libunbound-heavy libevent2-pthreads7 libevent2-7 libevent2-core7 
+root@th0ma7-router:~# opkg remove luci-i18n-unbound-fr luci-app-unbound unbound-control unbound-daemon unbound-daemon-heavy libunbound-heavy libevent2-pthreads7 libevent2-7 libevent2-core7 ca-bundle
 ```
 Installer la vesrion complète de `odhcpd`:
 ```
