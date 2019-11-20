@@ -10,14 +10,12 @@ La solution proposé consiste à configurer `stubby` de sorte que:unbound
 
 Ensuite il s'agit d'ajuster `dnsmasq` afin de:
 1. Résoudre les adresses locales à notre réseau directement
-2. Faire pointer vers `stubby` pour les requêtes externes
-
-Options de services DNS:
-* https://www.opendns.com/
-* https://blog.cloudflare.com/dns-resolver-1-1-1-1/
-* https://www.lifewire.com/free-and-public-dns-servers-2626062
+2. Faire pointer `dnsmasq` vers `stubby` pour toutes les autres requêtes
 
 # `stubby`
+Par défaut utilise les service DNS de cloudflare-dns.com.  La configuration peut cependant être adaptée pour utiliser quad9.net ou autres:
+* https://www.lifewire.com/free-and-public-dns-servers-2626062
+
 Installer `stubby`:
 ```
 # root@openwrt:~# opkg install stubby
