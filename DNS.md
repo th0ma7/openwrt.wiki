@@ -73,14 +73,26 @@ root@openwrt:~# /etc/init.d/unbound start
 Tester le service à partir d'un client:
 ```
 $ dig @192.168.80.1:2053 google.com
-
+; <<>> DiG 9.11.5-P4-5.1ubuntu2-Ubuntu <<>> @192.168.80.1 -p2053 google.com
+; (1 server found)
+;; global options: +cmd
+;; connection timed out; no servers could be reached
 ```
+Crash de unbound:
+* https://github.com/openwrt/packages/issues/8364
+```
+Instance unbound::unbound s in a crash loop 6 crashes, 0 seconds since last crash
+```
+
 Options `uci` de `unbound`:
 * https://github.com/openwrt/packages/blob/openwrt-19.07/net/unbound/files/README.md
 
 Références:
 * https://openwrt.org/docs/guide-user/services/dns/unbound
 * https://medium.com/@rahlquist/dns-over-tls-with-serialized-queries-from-dnsmasq-passed-to-unbound-on-openwrt-18-6-02-e7c5cc80e008
+
+# Stubby
+https://github.com/openwrt/packages/blob/master/net/stubby/files/README.md
 
 # `dnsmasq`
 Ajuster `dnsmasq` afin de:
