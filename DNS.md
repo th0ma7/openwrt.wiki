@@ -121,7 +121,8 @@ Ajuster `dnsmasq` afin de:
 2. Faire pointer vers `unbound` pour les requêtes externes
 ```
 uci set dhcp.@dnsmasq[0].noresolv='1'
-uci set dhcp.@dnsmasq[0].server='127.0.0.1#5453'
+uci delete dhcp.@dnsmasq[0].server
+uci add_list dhcp.@dnsmasq[0].server='127.0.0.1#5453'
 ```
 Valider et appliquer les changements:
 ```
