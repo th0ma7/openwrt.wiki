@@ -7,7 +7,7 @@ La solution proposé consiste à configurer `unbound` de sorte que:
 2. Rediriger les requêtes en mode TLS vers les serveurs DNS de notre choix (ex: quad9.net)
 
 Ensuite il s'agit d'ajuster `dnsmasq` afin de:
-1. Résoudre les adresses locales à notre réseau
+1. Résoudre les adresses locales à notre réseau directement
 2. Faire pointer vers `unbound` pour les requêtes externes
 
 Options de services DNS:
@@ -15,16 +15,7 @@ Options de services DNS:
 * https://blog.cloudflare.com/dns-resolver-1-1-1-1/
 * https://www.lifewire.com/free-and-public-dns-servers-2626062
 
-Options `uci` de `unbound`:
-* https://github.com/openwrt/packages/blob/openwrt-19.07/net/unbound/files/README.md
-
-Références:
-* https://openwrt.org/docs/guide-user/services/dns/unbound
-* https://medium.com/@rahlquist/dns-over-tls-with-serialized-queries-from-dnsmasq-passed-to-unbound-on-openwrt-18-6-02-e7c5cc80e008
-* https://forum.openwrt.org/t/quad9-dns-encryption/9420/14
-* https://forums.torguard.net/index.php?/topic/1426-lede-openwrt-proper-setup-for-new-native-unbound-dns-over-tls-feature-starting-with-unbound-171/
-
-# Installation de `unbound`
+# `unbound`
 Installer `unbound`:
 ```
 root@openwrt:~# opkg update
@@ -79,3 +70,21 @@ Activer et redémarrer le service
 root@openwrt:~# /etc/init.d/unbound enable
 root@openwrt:~# /etc/init.d/unbound start
 ```
+
+Options `uci` de `unbound`:
+* https://github.com/openwrt/packages/blob/openwrt-19.07/net/unbound/files/README.md
+
+Références:
+* https://openwrt.org/docs/guide-user/services/dns/unbound
+* https://medium.com/@rahlquist/dns-over-tls-with-serialized-queries-from-dnsmasq-passed-to-unbound-on-openwrt-18-6-02-e7c5cc80e008
+
+# `dnsmasq`
+Ajuster `dnsmasq` afin de:
+1. Résoudre les adresses locales à notre réseau directement
+2. Faire pointer vers `unbound` pour les requêtes externes
+```
+uci set dhcp.@dnsmasq[0].noresolv='1'
+uci set dhcp.@dnsmasq[0].server='127.0.0.1#5353'
+```
+Références:
+* https://openwrt.org/docs/guide-user/base-system/dhcp_configuration
