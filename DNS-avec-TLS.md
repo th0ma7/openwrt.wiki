@@ -4,7 +4,7 @@ Par défaut OpenWRT utilise `dnsmasq` pour le service de base et de redirection.
 
 Personnellement je recommande d'utiliser `stubby` puisqu'il utilise moins d'espace sur des routeurs dont la capacité de stockage est réduite.  De plus il s'avère que `unbound` crash au démarrage et est passablement plus compliqué à configurer.  En comparaison `stubby` est fort simple d'utilisation et entièrement compatible `uci` au niveau de la gestion de sa configuration.
 
-La solution proposé consiste à configurer `stubby` de sorte que:unbound
+La solution proposé consiste à configurer `stubby` de sorte de:
 1. Écouter aux requêtes sur le port 5453 plutôt que 53
 2. Rediriger les requêtes en mode TLS vers les serveurs DNS de notre choix (ex: quad9.net)
 
