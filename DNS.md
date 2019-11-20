@@ -3,7 +3,7 @@ EN COUR DE RÉDACTION
 Par défaut OpenWRT utilise `dnsmasq` pour le service de base et de redirection.  Pour des raisons de performance, de risques de piratage, de fiabilité ou autres il peut parfois s'avérer intéressant d'utiliser un résolveur récursif tel que `unbound`.
 
 La solution proposé consiste à configurer `unbound` de sorte que:
-1. Écouter aux requêtes sur le port 5353 plutôt que 53
+1. Écouter aux requêtes sur le port 5453 plutôt que 53
 2. Rediriger les requêtes en mode TLS vers les serveurs DNS de notre choix (ex: quad9.net)
 
 Ensuite il s'agit d'ajuster `dnsmasq` afin de:
@@ -32,7 +32,7 @@ root@openwrt:~# opkg install odhcpd
 ```
 Configurer `unbound` adin d'écouter aux requêtes sur le port 5353:
 ```
-uci set unbound.@unbound[0].listen_port='2053'
+uci set unbound.@unbound[0].listen_port='5453'
 ```
 Ajouter et activer une nouvelle zone "forward":
 ```
@@ -72,8 +72,8 @@ root@openwrt:~# /etc/init.d/unbound start
 ```
 Tester le service à partir d'un client:
 ```
-$ dig @192.168.80.1:2053 google.com
-; <<>> DiG 9.11.5-P4-5.1ubuntu2-Ubuntu <<>> @192.168.80.1 -p2053 google.com
+$ dig @192.168.80.1:5453 google.com
+; <<>> DiG 9.11.5-P4-5.1ubuntu2-Ubuntu <<>> @192.168.80.1 -p5453 google.com
 ; (1 server found)
 ;; global options: +cmd
 ;; connection timed out; no servers could be reached
@@ -91,7 +91,12 @@ Références:
 * https://openwrt.org/docs/guide-user/services/dns/unbound
 * https://medium.com/@rahlquist/dns-over-tls-with-serialized-queries-from-dnsmasq-passed-to-unbound-on-openwrt-18-6-02-e7c5cc80e008
 
-# Stubby
+# `stubby`
+Installer `stubby`:
+```
+# root@openwrt:~# opkg install stubby
+```
+Références:
 https://github.com/openwrt/packages/blob/master/net/stubby/files/README.md
 
 # `dnsmasq`
@@ -100,7 +105,7 @@ Ajuster `dnsmasq` afin de:
 2. Faire pointer vers `unbound` pour les requêtes externes
 ```
 uci set dhcp.@dnsmasq[0].noresolv='1'
-uci set dhcp.@dnsmasq[0].server='127.0.0.1#2053'
+uci set dhcp.@dnsmasq[0].server='127.0.0.1#5453'
 ```
 Valider et appliquer les changements:
 ```
