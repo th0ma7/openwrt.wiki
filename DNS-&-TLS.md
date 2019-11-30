@@ -22,7 +22,7 @@ Installer `stubby`:
 ```
 # root@openwrt:~# opkg install stubby
 ```
-Permettre au réseau local d'accéder au service DNS:
+Configurer `stubby` afin d'écouter sur le port 5453 de notre réseau local:
 ```
 uci add_list stubby.global.listen_address='192.168.80.1@5453'
 ```
