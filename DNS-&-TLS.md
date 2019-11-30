@@ -4,13 +4,13 @@ Par défaut OpenWRT utilise `dnsmasq` pour le service de base et de redirection.
 
 Personnellement je recommande d'utiliser `stubby` puisqu'il utilise moins d'espace sur des routeurs dont la capacité de stockage est réduite.  De plus il s'avère que `unbound` crash au démarrage et est passablement plus compliqué à configurer.  En comparaison `stubby` est fort simple d'utilisation et entièrement compatible `uci` au niveau de la gestion de sa configuration.
 
-La solution proposé consiste à configurer `stubby` de sorte de:
-1. Écouter aux requêtes sur le port 5453 plutôt que 53
-2. Rediriger les requêtes en mode TLS vers les serveurs DNS de notre choix (ex: quad9.net)
+La solution proposé consiste à installer `stubby` et le configurer à titre de second service de résolution DNS:
+1. Écoute les requêtes DNS sur le port 5453 (plutôt que l'habituel port 53)
+2. Effectue les requêtes en mode TLS vers les serveurs DNS de notre choix (ex: quad9.net ou cloudflare-dns.com)
 
-Ensuite il s'agit d'ajuster `dnsmasq` afin de:
-1. Résoudre nativement via `dnsmasq` les adresses locales à notre réseau local
-2. Faire pointer `dnsmasq` vers `stubby` pour toutes les autres requêtes
+Ensuite il s'agit d'ajuster la configuration de notre résolveur DNS par défait `dnsmasq` afin de:
+1. Toujours résoudre les adresses de notre réseau locale (192.168.x.y) via `dnsmasq`
+2. Relayer toutes les autres requêtes reçues par `dnsmasq` vers `stubby`
 
 **OPTIONNEL:** Pour terminer activer DNSSEC
 
