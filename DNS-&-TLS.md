@@ -104,3 +104,10 @@ Une fois la validation DNSSEC activée au niveau de `stubby`, la portion `dnsmas
 uci set dhcp.@dnsmasq[0].proxydnssec=1
 uci commit && reload_config
 ```
+Valider que la résolution DNS avec DNSSEC (option `+dnssec`)fonctionne autant sur le port 5453 de `stubby` que le port par défaut de `dnsmasq`:
+```
+$ dig @192.168.80.1 -p5453 -t A +noall +answer +dnssec www.google.com
+www.google.com.		107	IN	A	172.217.13.164
+$ dig @192.168.80.1 -t A +noall +answer +dnssec www.google.com
+www.google.com.		102	IN	A	172.217.13.164
+```
