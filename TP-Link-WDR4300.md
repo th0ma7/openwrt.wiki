@@ -134,7 +134,7 @@ Espace disque avant:
 ```
 # df -h /overlay
 Filesystem                Size      Used Available Use% Mounted on
-overlayfs:/overlay        3.9M    312.0K      3.6M   8% /
+/dev/mtdblock3            3.9M    312.0K      3.6M   8% /overlay
 ```
 Espace disque après:
 ```
