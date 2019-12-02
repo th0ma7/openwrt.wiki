@@ -9,6 +9,11 @@ Je possède entre autre un TL-WDR4300-v1.3 dont je suis plutôt satisfait. Il me
 
 Pour les intéressés voici les différentes images disponibles pour ce modèle de routeur. Personnellement je recommande à plus récente version OpenWRT:
 
+Version [OpenWRT 19.07.0-rc2](https://downloads.openwrt.org/releases/19.07.0-rc2/targets/ar71xx/generic/):
+* [openwrt-19.07.0-rc2-ar71xx-generic-tl-wdr4300-v1-squashfs-factory.bin](https://downloads.openwrt.org/releases/19.07.0-rc1/targets/ar71xx/generic/openwrt-19.07.0-rc2-ar71xx-generic-tl-wdr4300-v1-squashfs-factory.bin)
+* [openwrt-19.07.0-rc2-ar71xx-generic-tl-wdr4300-v1-squashfs-sysupgrade.bin](https://downloads.openwrt.org/releases/19.07.0-rc2/targets/ar71xx/generic/openwrt-19.07.0-rc2-ar71xx-generic-tl-wdr4300-v1-squashfs-sysupgrade.bin)
+* [sha256sums](https://downloads.openwrt.org/releases/19.07.0-rc2/targets/ar71xx/generic/sha256sums)
+
 Version [OpenWRT 19.07.0-rc1](https://downloads.openwrt.org/releases/19.07.0-rc1/targets/ar71xx/generic/):
 * [openwrt-19.07.0-rc1-ar71xx-generic-tl-wdr4300-v1-squashfs-factory.bin](https://downloads.openwrt.org/releases/19.07.0-rc1/targets/ar71xx/generic/openwrt-19.07.0-rc1-ar71xx-generic-tl-wdr4300-v1-squashfs-factory.bin)
 * [openwrt-19.07.0-rc1-ar71xx-generic-tl-wdr4300-v1-squashfs-sysupgrade.bin](https://downloads.openwrt.org/releases/19.07.0-rc1/targets/ar71xx/generic/openwrt-19.07.0-rc1-ar71xx-generic-tl-wdr4300-v1-squashfs-sysupgrade.bin)
@@ -26,16 +31,16 @@ Se connecter au routeur via SSH:
 Télécharger et vérifier l’image. Personnellement j'ai une forte préférence à utiliser la plus récente version officielle:
 ```
 root@openwrt:~# cd /tmp
-root@openwrt:~# wget --no-check-certificate https://downloads.openwrt.org/releases/19.07.0-rc1/targets/ar71xx/generic/openwrt-19.07.0-rc1-ar71xx-generic-tl-wdr4300-v1-squashfs-sysupgrade.bin
-root@openwrt:~# wget --no-check-certificate https://downloads.openwrt.org/releases/19.07.0-rc1/targets/ar71xx/generic/sha256sums
+root@openwrt:~# wget --no-check-certificate https://downloads.openwrt.org/releases/19.07.0-rc2/targets/ar71xx/generic/openwrt-19.07.0-rc2-ar71xx-generic-tl-wdr4300-v1-squashfs-sysupgrade.bin
+root@openwrt:~# wget --no-check-certificate https://downloads.openwrt.org/releases/19.07.0-rc2/targets/ar71xx/generic/sha256sums
 root@openwrt:~# sha256sum -c sha256sums 2>/dev/null | grep OK
-openwrt-19.07.0-rc1-ar71xx-generic-tl-wdr4300-v1-squashfs-sysupgrade.bin: OK
+openwrt-19.07.0-rc2-ar71xx-generic-tl-wdr4300-v1-squashfs-sysupgrade.bin: OK
 ```
 ATTENTION: À FAIRE SUR RÉSEAU CABLÉ, PAS SUR WIFI!
 
 Lancer le processus de mise à jour - laisser aller le processus même s'il semble demander une confirmation!
 ```
-root@openwrt:~# sysupgrade -v /tmp/openwrt-19.07.0-rc1-ar71xx-generic-tl-wdr4300-v1-squashfs-sysupgrade.bin
+root@openwrt:~# sysupgrade -v /tmp/openwrt-19.07.0-rc2-ar71xx-generic-tl-wdr4300-v1-squashfs-sysupgrade.bin
 Image metadata not found
 Saving config files...
 etc/config/bandwidthd
