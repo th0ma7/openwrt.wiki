@@ -118,7 +118,7 @@ Dans mon cas j'utilise les outils suivants:
 
 Suivant la mise à jour la configuration a été conservée cependant il est nécessaire de:
 * réinstaller ses paquets optionnels
-* **OPTIONNEL:** configurer `stubby` pour répondre au requêtes directe via le LAN sur le port 5453
+* **OPTIONNEL:** configurer `stubby` pour les requêtes directe du LAN au port 5453
 ```
 root@openwrt:~# cd /tmp
 root@openwrt:~/tmp# opkg update
@@ -129,6 +129,18 @@ root@openwrt:~/tmp# rm *.ipk
 root@openwrt:~/tmp# uci add_list stubby.global.listen_address='192.168.80.1@5453'
 root@openwrt:~/tmp# uci commit
 root@openwrt:~/tmp# reboot
+```
+Espace disque avant:
+```
+# df -h /overlay
+Filesystem                Size      Used Available Use% Mounted on
+overlayfs:/overlay        3.9M    312.0K      3.6M   8% /
+```
+Espace disque après:
+```
+# df -h /overlay
+Filesystem                Size      Used Available Use% Mounted on
+/dev/mtdblock3            3.9M      3.2M    660.0K  83% /overlay
 ```
 **OPTIONNEL:** Il est possible d'installer les outils de configuration graphiques pour LUCI:
 ```
