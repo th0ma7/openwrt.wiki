@@ -101,6 +101,6 @@ uci commit && reload_config
 ```
 Une fois la validation DNSSEC activée au niveau de `stubby`, la portion `dnsmasq` doit être configurée afin de permettre la transmission des données DNSSEC jusqu'aux clients. Ceci s'effectue en ajustant l'option `proxydnssec='1'` via:
 ```
-uci set dhcp.@dnsmasq[-1].proxydnssec=1
+uci set dhcp.@dnsmasq[0].proxydnssec=1
 uci commit && reload_config
 ```
