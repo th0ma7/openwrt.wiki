@@ -94,12 +94,13 @@ root@openwrt:~# opkg remove dnsmasq
 root@openwrt:~# opkg install dnsmasq-full --cache .
 root@openwrt:~# rm *.ipk
 ```
-
-ERREUR: Télécharge le paquet mais ne peut poursuivre (et `dnsmasq` de base demeure installé et fonctionnel):
+Afin que `stubby` effectue la validation DNSSEC il est requis d'ajuster l'option `dnssec_return_status='1'` via:
 ```
-Downloading http://downloads.openwrt.org/releases/19.07.0-rc1/packages/mips_24kc/base/dnsmasq-full_2.80-14_mips_24kc.ipk
-Collected errors:
- * satisfy_dependencies_for: Cannot satisfy the following dependencies for dnsmasq-full:
- * 	kernel (= 4.14.151-1-342af9e4f67b3447c53216ab8e3b12a1)
- * opkg_install_cmd: Cannot install package dnsmasq-full.
+uci set stubby.global.dnssec_return_status=1
+uci commit && reload_config
+```
+Une fois la validation DNSSEC activée au niveau de `stubby`, la portion `dnsmasq` doit être configurée afin de permettre la transmission des données DNSSEC jusqu'aux clients. Ceci s'effectue en ajustant l'option `proxydnssec='1'` via:
+```
+uci set dhcp.@dnsmasq[-1].proxydnssec=1
+uci commit && reload_config
 ```
