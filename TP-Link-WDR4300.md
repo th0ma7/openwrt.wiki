@@ -105,9 +105,10 @@ Linux th0ma7-router 4.14.156 #0 Sat Nov 30 15:52:33 2019 mips GNU/Linux
 ```
 ## Paquets recommandés (Post mise-à-jour)
 Je recommande l'installation de quelques paquets optionnels auxquels je fais référence dans les procédures suivantes:
-* Configuration initiale: "routeur"
+* [Configuration "routeur"](https://github.com/th0ma7/openwrt/wiki/Configuration-%22routeur%22)
 * Adresse WAN et DDNS
-* Réseau invité (guest)
+* [Réseau invité `guest`](https://github.com/th0ma7/openwrt/wiki/R%C3%A9seau-invit%C3%A9-%60guest%60)
+* [DNS, TLS & DNSSEC](https://github.com/th0ma7/openwrt/wiki/DNS,-TLS-&-DNSSEC)
 
 Dans mon cas j'utilise les outils suivants:
 * `ddns-scripts` pour l'association d'un nom de domaine à mon adresse WAN dynamique
