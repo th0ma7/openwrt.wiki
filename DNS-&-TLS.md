@@ -88,7 +88,11 @@ Avec la combinaison de stubby+dnsmasq la portion DNSSEC peut être exécutée à
 
 Pour ce faire il faut tout d'abord remplacer le paquet `dnsmasq` par sa version complète `dnsmasq-full`:
 ```
-root@openwrt:~# opkg install dnsmasq-full --download-only && opkg remove dnsmasq && opkg install dnsmasq-full --cache . && rm *.ipk
+root@openwrt:~# cd /tmp
+root@openwrt:~# opkg install dnsmasq-full --download-only
+root@openwrt:~# opkg remove dnsmasq
+root@openwrt:~# opkg install dnsmasq-full --cache .
+root@openwrt:~# rm *.ipk
 ```
 
 ERREUR: Télécharge le paquet mais ne peut poursuivre (et `dnsmasq` de base demeure installé et fonctionnel):
