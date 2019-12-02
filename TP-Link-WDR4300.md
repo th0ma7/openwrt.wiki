@@ -98,28 +98,30 @@ BusyBox v1.30.1 () built-in shell (ash)
  |_______||   __|_____|__|__||________||__|  |____|
           |__| W I R E L E S S   F R E E D O M
  -----------------------------------------------------
- OpenWrt 19.07.0-rc1, r10649-c4fdb377a2
+ OpenWrt 19.07.0-rc2, r10775-db8345d8e4
  -----------------------------------------------------
 root@th0ma7-router:~# uname -a
-Linux th0ma7-router 4.14.151 #0 Tue Nov 5 23:26:40 2019 mips GNU/Linux
+Linux th0ma7-router 4.14.156 #0 Sat Nov 30 15:52:33 2019 mips GNU/Linux
 ```
 ## Paquets recommandés (Post mise-à-jour)
 Je recommande l'installation de quelques paquets optionnels auxquels je fais référence dans les procédures suivantes:
 * Configuration initiale: "routeur"
-* Bell Fibe WAN PPPoE
 * Adresse WAN et DDNS
 * Réseau invité (guest)
 
 Dans mon cas j'utilise les outils suivants:
 * DDNS & wget pour l'association d'un nom de domaine à mon adresse WAN dynamique
 * SQM afin de limiter la bande passante sur mon réseau guest et le bufferboat sur le réseau WAN.
-* bandwidthd afin de faire la surveillance du traffic réseau pour chacun des périphériques - N'EST PLUS DISPONIBLE AVEC 18.06
-*  UPNP pour certaines applications de streaming et jeux
+* UPNP pour certaines applications de streaming et jeux
 
 Suivant la mise à jour la configuration a été conservée cependant je dois donc réinstaller ces outils:
 ```
 root@openwrt:~# opkg update
-root@openwrt:~# opkg install luci-ssl luci-i18n-base-fr wget ddns-scripts luci-i18n-ddns-fr sqm-scripts luci-app-sqm bandwidthd miniupnpd luci-app-upnp luci-i18n-upnp-fr
+root@openwrt:~# opkg install luci-ssl luci-i18n-base-fr \
+                             ddns-scripts luci-i18n-ddns-fr \
+                             sqm-scripts luci-app-sqm \
+                             stubby \
+                             miniupnpd luci-app-upnp luci-i18n-upnp-fr
 ```
 
 **OPTIONNEL:** Ensuite j'efface les fichiers de configuration proposés par défaut (`/etc/config/*-opkg`):
