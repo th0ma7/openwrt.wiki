@@ -110,25 +110,34 @@ Je recommande l'installation de quelques paquets optionnels auxquels je fais ré
 * Réseau invité (guest)
 
 Dans mon cas j'utilise les outils suivants:
-* DDNS & wget pour l'association d'un nom de domaine à mon adresse WAN dynamique
-* SQM afin de limiter la bande passante sur mon réseau guest et le bufferboat sur le réseau WAN.
-* UPNP pour certaines applications de streaming et jeux
+* `ddns-scripts` pour l'association d'un nom de domaine à mon adresse WAN dynamique
+* `sqm-scripts` afin de limiter la bande passante (`guest` et bufferboat WAN)
+* `miniupnpd` pour certaines applications de streaming et jeux
+* `stubby` pour la résolution DNS avec TLS + DNSSEC
+* `dnsmasq-full` pour être en mesure de passer les requêtes DNSSEC de et vers `stubby`
 
-Suivant la mise à jour la configuration a été conservée cependant:
-* Il est nécessaire de réinstaller ses paquets optionnels
-* Il est nécessaire de réappliquer la configuration de `stubby`
+Suivant la mise à jour la configuration a été conservée cependant il est nécessaire de:
+* réinstaller ses paquets optionnels
+* **OPTIONNEL:** configurer `stubby` pour répondre au requêtes directe via le LAN sur le port 5453
 ```
-root@openwrt:~# opkg update
-root@openwrt:~# opkg install luci-ssl luci-i18n-base-fr \
-                             ddns-scripts luci-i18n-ddns-fr \
-                             sqm-scripts luci-app-sqm \
-                             stubby \
-                             miniupnpd luci-app-upnp luci-i18n-upnp-fr
-# uci add_list stubby.global.listen_address='192.168.80.1@5453'
-# uci commit
-# reboot
+root@openwrt:~# cd /tmp
+root@openwrt:~/tmp# opkg update
+root@openwrt:~/tmp# opkg install dnsmasq-full ddns-scripts sqm-scripts stubby miniupnpd --download-only
+root@openwrt:~/tmp# opkg remove dnsmasq
+root@openwrt:~/tmp# opkg install dnsmasq-full ddns-scripts sqm-scripts stubby miniupnpd --cache .
+root@openwrt:~/tmp# rm *.ipk
+root@openwrt:~/tmp# uci add_list stubby.global.listen_address='192.168.80.1@5453'
+root@openwrt:~/tmp# uci commit
+root@openwrt:~/tmp# reboot
 ```
-
+**OPTIONNEL:** Il est possible d'installer les outils de configuration graphiques pour LUCI:
+```
+root@openwrt:~# cd /tmp
+root@openwrt:~/tmp# opkg update
+root@openwrt:~/tmp# opkg install luci-ssl luci-i18n-base-fr luci-app-sqm luci-app-upnp luci-i18n-ddns-fr --download-only
+root@openwrt:~/tmp# opkg install luci-ssl luci-i18n-base-fr luci-app-sqm luci-app-upnp luci-i18n-ddns-fr --cache .
+root@openwrt:~/tmp# rm *.ipk
+```
 **OPTIONNEL:** Ensuite j'efface les fichiers de configuration proposés par défaut (`/etc/config/*-opkg`):
 ```
 root@openwrt:~# rm -f /etc/config/ddns-opkg /etc/config/sqm-opkg /etc/config/upnpd-opkg /etc/config/bandwidthd-opkg
