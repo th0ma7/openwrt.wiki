@@ -142,7 +142,7 @@ Espace disque après:
 Filesystem                Size      Used Available Use% Mounted on
 /dev/mtdblock3            3.9M      3.2M    660.0K  83% /overlay
 ```
-**OPTIONNEL:** Il est possible d'installer les outils de configuration graphiques pour LUCI:
+**OPTIONNEL:** Installer les outils de configuration graphiques pour LUCI:
 ```
 root@openwrt:~# cd /tmp
 root@openwrt:~/tmp# opkg update
@@ -150,12 +150,13 @@ root@openwrt:~/tmp# opkg install luci-ssl luci-i18n-base-fr luci-app-sqm luci-ap
 root@openwrt:~/tmp# opkg install luci-ssl luci-i18n-base-fr luci-app-sqm luci-app-upnp luci-i18n-ddns-fr --cache .
 root@openwrt:~/tmp# rm *.ipk
 ```
-**OPTIONNEL:** Ensuite j'efface les fichiers de configuration proposés par défaut (`/etc/config/*-opkg`):
+**OPTIONNEL:** Effacer les fichiers de configuration par défaut (`/etc/config/*-opkg`):
 ```
 root@openwrt:~# rm -f /etc/config/ddns-opkg /etc/config/sqm-opkg /etc/config/upnpd-opkg /etc/config/bandwidthd-opkg
 ```
 
 Remise en place de la résolution native DNS (essentiellement pour DDNS):
+<br>Semble être par défaut depuis 19.07.0-rc2 ?
 ```
 root@openwrt:~# ls -la /etc/resolv.conf
 lrwxrwxrwx    1 root     root       16 Feb  2  2016 /etc/resolv.conf -> /tmp/resolv.conf
