@@ -114,7 +114,9 @@ Dans mon cas j'utilise les outils suivants:
 * SQM afin de limiter la bande passante sur mon réseau guest et le bufferboat sur le réseau WAN.
 * UPNP pour certaines applications de streaming et jeux
 
-Suivant la mise à jour la configuration a été conservée cependant je dois donc réinstaller ces outils:
+Suivant la mise à jour la configuration a été conservée cependant:
+* Il est nécessaire de réinstaller ses paquets optionnels
+* Il est nécessaire de réappliquer la configuration de `stubby`
 ```
 root@openwrt:~# opkg update
 root@openwrt:~# opkg install luci-ssl luci-i18n-base-fr \
@@ -122,6 +124,9 @@ root@openwrt:~# opkg install luci-ssl luci-i18n-base-fr \
                              sqm-scripts luci-app-sqm \
                              stubby \
                              miniupnpd luci-app-upnp luci-i18n-upnp-fr
+# uci add_list stubby.global.listen_address='192.168.80.1@5453'
+# uci commit
+# reboot
 ```
 
 **OPTIONNEL:** Ensuite j'efface les fichiers de configuration proposés par défaut (`/etc/config/*-opkg`):
