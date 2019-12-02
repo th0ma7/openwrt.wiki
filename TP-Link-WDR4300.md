@@ -10,7 +10,7 @@ Je possède entre autre un TL-WDR4300-v1.3 dont je suis plutôt satisfait. Il me
 Pour les intéressés voici les différentes images disponibles pour ce modèle de routeur. Personnellement je recommande à plus récente version OpenWRT:
 
 Version [OpenWRT 19.07.0-rc2](https://downloads.openwrt.org/releases/19.07.0-rc2/targets/ar71xx/generic/):
-* [openwrt-19.07.0-rc2-ar71xx-generic-tl-wdr4300-v1-squashfs-factory.bin](https://downloads.openwrt.org/releases/19.07.0-rc1/targets/ar71xx/generic/openwrt-19.07.0-rc2-ar71xx-generic-tl-wdr4300-v1-squashfs-factory.bin)
+* [openwrt-19.07.0-rc2-ar71xx-generic-tl-wdr4300-v1-squashfs-factory.bin](https://downloads.openwrt.org/releases/19.07.0-rc2/targets/ar71xx/generic/openwrt-19.07.0-rc2-ar71xx-generic-tl-wdr4300-v1-squashfs-factory.bin)
 * [openwrt-19.07.0-rc2-ar71xx-generic-tl-wdr4300-v1-squashfs-sysupgrade.bin](https://downloads.openwrt.org/releases/19.07.0-rc2/targets/ar71xx/generic/openwrt-19.07.0-rc2-ar71xx-generic-tl-wdr4300-v1-squashfs-sysupgrade.bin)
 * [sha256sums](https://downloads.openwrt.org/releases/19.07.0-rc2/targets/ar71xx/generic/sha256sums)
 
