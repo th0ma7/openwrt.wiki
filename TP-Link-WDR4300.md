@@ -147,8 +147,22 @@ Filesystem                Size      Used Available Use% Mounted on
 ```
 root@openwrt:~# cd /tmp
 root@openwrt:~/tmp# opkg update
-root@openwrt:~/tmp# opkg install luci-ssl luci-i18n-base-fr luci-app-sqm luci-app-upnp luci-i18n-ddns-fr --download-only
-root@openwrt:~/tmp# opkg install luci-ssl luci-i18n-base-fr luci-app-sqm luci-app-upnp luci-i18n-ddns-fr --cache .
+root@openwrt:~/tmp# opkg install luci-i18n-base-fr luci-app-sqm luci-app-upnp luci-i18n-ddns-fr --download-only
+root@openwrt:~/tmp# opkg install luci-i18n-base-fr luci-app-sqm luci-app-upnp luci-i18n-ddns-fr --cache .
+root@openwrt:~/tmp# rm *.ipk
+```
+Espace disque après:
+```
+# df -h /overlay
+Filesystem                Size      Used Available Use% Mounted on
+/dev/mtdblock3            3.9M      3.4M    484.0K  88% /overlay
+```
+**OPTIONNEL:** Installer LUCI en mode SSL:
+```
+root@openwrt:~# cd /tmp
+root@openwrt:~/tmp# opkg update
+root@openwrt:~/tmp# opkg install luci-ssl --download-only
+root@openwrt:~/tmp# opkg install luci-ssl --cache .
 root@openwrt:~/tmp# rm *.ipk
 ```
 **OPTIONNEL:** Effacer les fichiers de configuration par défaut (`/etc/config/*-opkg`):
