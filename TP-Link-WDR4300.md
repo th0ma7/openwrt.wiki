@@ -112,6 +112,7 @@ Je recommande l'installation de quelques paquets optionnels auxquels je fais ré
 
 Dans mon cas j'utilise les outils suivants:
 * `ddns-scripts` pour l'association d'un nom de domaine à mon adresse WAN dynamique
+* `libustream-openssl20150806` pour utiliser SSL pour la mise DDNS
 * `sqm-scripts` afin de limiter la bande passante (`guest` et bufferboat WAN)
 * `miniupnpd` pour certaines applications de streaming et jeux
 * `stubby` pour la résolution DNS avec TLS + DNSSEC
@@ -123,9 +124,9 @@ Suivant la mise à jour la configuration a été conservée cependant il est né
 ```
 root@openwrt:~# cd /tmp
 root@openwrt:~/tmp# opkg update
-root@openwrt:~/tmp# opkg install dnsmasq-full ddns-scripts sqm-scripts stubby miniupnpd --download-only
+root@openwrt:~/tmp# opkg install dnsmasq-full ddns-scripts libustream-openssl20150806 sqm-scripts stubby miniupnpd --download-only
 root@openwrt:~/tmp# opkg remove dnsmasq
-root@openwrt:~/tmp# opkg install dnsmasq-full ddns-scripts sqm-scripts stubby miniupnpd --cache .
+root@openwrt:~/tmp# opkg install dnsmasq-full ddns-scripts libustream-openssl20150806 sqm-scripts stubby miniupnpd --cache .
 root@openwrt:~/tmp# rm *.ipk
 root@openwrt:~/tmp# uci add_list stubby.global.listen_address='192.168.80.1@5453'
 root@openwrt:~/tmp# uci commit
