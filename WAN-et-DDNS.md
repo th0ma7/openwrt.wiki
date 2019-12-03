@@ -1,13 +1,11 @@
-Avant d’être en mesure d’activer le service de résolution de nom de domaine via une adresse WAN dynamique (DDNS) il est primordial d’avoir une adresse IP directement sur le segment publique (WAN) sans quoi il devient impossible de mettre cette mesure en place suivant la méthode proposée. Certains fournisseurs de service offrent une solution tout-en-un incluant un service de réseau LAN auquel il nous est impossible de se soustraire. Dans un tel cas notre routeur OpenWRT|LEDE devient masqué derrière le réseau LAN du fournisseur de service empêchant l’accès WAN natif et réduisant les performances dû au double-NAT.
+Avant d’être en mesure d’activer le service de résolution de nom de domaine via une adresse WAN dynamique (DDNS) il est primordial d’avoir une adresse IP directement sur le segment publique (WAN) sans quoi il devient impossible de mettre cette mesure en place suivant la méthode proposée. Certains fournisseurs de service offrent une solution tout-en-un incluant un service de réseau LAN auquel il nous est impossible de se soustraire. Dans un tel cas notre routeur OpwnWRT devient masqué derrière le réseau LAN du fournisseur de service empêchant l’accès WAN natif et réduisant les performances dû au [double-NAT](https://www.graemenoble.id.au/post/48695277030/double-nat-explained-and-possible-solutions).
 
 Dans la procédure qui suit on présume que:
+* votre routeur possède une adresse IPv4 ou IPv6 native sur le WAN
+* vous possédez un nom de domaine valide chez un registraire de votre choix
 
-    votre routeur possède une adresse IPv4 ou IPv6 native sur le WAN
-    vous possédez un nom de domaine valide chez un registraire de votre choix
-
-Délégation d'un sous-domaine
-
-Advenant que le registraire de votre choix où vous avez enregistré votre nom de domaine n'offre pas de service DDNS "compatible" avec OpenWRT|LEDE (voir la liste des registraires DDNS compatibles) il est alors requis d'y créer un sous-domaine (exemple: “home”) et de le déléguer à un autre registraire reconnu. Mon expérience avec Hurricane Electric Internet Services fut somme toute positive et le service DDNS y est gratuit!
+# Délégation d'un sous-domaine
+Advenant que le registraire de votre choix où vous avez enregistré votre nom de domaine n'offre pas de service DDNS "compatible" avec openwrt ([voir la liste des registraires DDNS compatibles](https://openwrt.org/docs/guide-user/services/ddns/client#requirements)) il est alors requis d'y créer un sous-domaine (exemple: “home”) et de le déléguer à un autre registraire reconnu. Mon expérience avec [Hurricane Electric Internet Services](https://dns.he.net/) fut somme toute positive et le service DDNS y est gratuit!
 
 Dans l'exemple qui suit on ajoute à notre configuration DNS (type bind) chez notre registraire une délégation de type [NS](https://fr.wikipedia.org/wiki/Domain_Name_System#NS_record) pour sous domaine "home" vers chacun des serveurs offerts par le fournisseurs DDNS (dans le cas présent Hurricane Electric):
 ```
@@ -16,7 +14,7 @@ home 10800 IN NS ns3.he.net.
 home 10800 IN NS ns4.he.net.
 home 10800 IN NS ns5.he.net.
 ```
-Ensuite on souscrit un compte chez Hurricane Electric Internet Services et l'on y ajoute le domaine nouvellement délégué (dans notre exemple: home.<domain>). Si vous obtenez l'erreur: "Zone failed validation test. ERROR: Delegation was not found. Please delegate to ns1, ns2, ns3, ns4 and ns5.he.net then retry. (<domain> / home.<domain>)." il s'agit alors que votre configuration de délégation est invalide ou encore que la propagation à l'ensemble des serveurs DNS du registraire d'origine n'est pas encore complétée. Vérifiez de nouveau votre configuration et allouez quelques minutes de plus afin que la propagation DNS aie lieu.
+Ensuite on souscrit un compte chez Hurricane Electric Internet Services et l'on y ajoute le domaine nouvellement délégué (dans notre exemple: home.<domain>). Si vous obtenez l'erreur: "`Zone failed validation test. ERROR: Delegation was not found. Please delegate to ns1, ns2, ns3, ns4 and ns5.he.net then retry. (<domain> / home.<domain>).`" votre configuration de délégation est invalide ou encore que la propagation à l'ensemble des serveurs DNS du registraire d'origine n'est pas encore complétée.  Vérifiez de nouveau votre configuration et allouez quelques minutes de plus afin que la propagation DNS aie lieu.
 
 Une fois le domaine ajouté chez Hurricane Electric, éditer la nouvelle zone et ajouter une entrée de type “A Record” avec les propriétés suivante:
 * Type-A Record - Hurricane Electric
