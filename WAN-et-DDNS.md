@@ -17,18 +17,17 @@ home 10800 IN NS ns5.he.net.
 Ensuite on souscrit un compte chez Hurricane Electric Internet Services et l'on y ajoute le domaine nouvellement délégué (dans notre exemple: home.<domain>). Si vous obtenez l'erreur: "`Zone failed validation test. ERROR: Delegation was not found. Please delegate to ns1, ns2, ns3, ns4 and ns5.he.net then retry. (<domain> / home.<domain>).`" votre configuration de délégation est invalide ou encore que la propagation à l'ensemble des serveurs DNS du registraire d'origine n'est pas encore complétée.  Vérifiez de nouveau votre configuration et allouez quelques minutes de plus afin que la propagation DNS aie lieu.
 
 Une fois le domaine ajouté chez Hurricane Electric, éditer la nouvelle zone et ajouter une entrée de type “A Record” avec les propriétés suivante:
-* Type-A Record - Hurricane Electric
+<br><img src="https://github.com/th0ma7/openwrt/blob/master/images/he.net-TypeA-record.jpg">
+
 * Name: `@` (détectera votre adress IP WAN actuelle automatiquement)
 * Enable entry for dynamic dns
 * “Time To Live” (TTL) à 3600 secondes (1h) - Certains registraires refusent un délai moindre (he.net propose par défaut 5 minutes i.e. 300 secondes)
 
 À cette nouvelle entrée y générer une clé DDNS via l’icône 🔃.
-
-he.net-GenerateKey.png
+<br><img src="https://github.com/th0ma7/openwrt/blob/master/images/he.net-GenerateKey.png">
 
 La fenêtre suivante proposera l'option “`Generate a key`” auquel il est essentiel de conserver copie pour les étapes suivantes. Vous obtiendrez alors le message "`Successfully generated key for dynamic record home.<domain>`".
-
-he.net-GenerateKey-SubWindow.png
+<br><img src="https://github.com/th0ma7/openwrt/blob/master/images/he.net-GenerateKey-SubWindow.jpg">
 
 # Résolution DNS native à partir du routeur OpenWRT
 
