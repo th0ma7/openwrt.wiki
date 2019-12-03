@@ -44,8 +44,8 @@ lrwxrwxrwx    1 root     root       16 Feb  2  2016 /etc/resolv.conf -> /tmp/res
 Autrement si le routeur n’est pas en mesure de traiter ses propres requêtes DNS alors le service DDNS ne fonctionnera tout simplement pas. Voici un extrait d'erreurs provenant des journaux contenus à /var/log/ddns/* dans un tel cas:
 ```
 170914 ERROR : BusyBox nslookup error: '1'
-170914       : nslookup: can't resolve 'home.th0ma7.com': Name or service not known
-170914  WARN : Get registered/public IP for 'home.th0ma7.com' failed - retry 224/0 in 60 seconds
+170914       : nslookup: can't resolve 'home.<DOMAIN>': Name or service not known
+170914  WARN : Get registered/public IP for 'home.<DOMAIN>' failed - retry 224/0 in 60 seconds
 ```
 Il est donc primordial de tester la résolution de votre propre adresse via plusieurs fournisseurs DNS. Il est important d'allouer de 15 à 30 minutes avant que la propagation de nouvelles entrées DNS aie lieu (certains mentionne même jusqu'à 3h!).
 
