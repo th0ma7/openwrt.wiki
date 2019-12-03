@@ -16,16 +16,6 @@ Version [OpenWRT 19.07.0-rc2](https://downloads.openwrt.org/releases/19.07.0-rc2
 * [openwrt-19.07.0-rc2-ar71xx-generic-tl-wdr4300-v1-squashfs-sysupgrade.bin](https://downloads.openwrt.org/releases/19.07.0-rc2/targets/ar71xx/generic/openwrt-19.07.0-rc2-ar71xx-generic-tl-wdr4300-v1-squashfs-sysupgrade.bin)
 * [sha256sums](https://downloads.openwrt.org/releases/19.07.0-rc2/targets/ar71xx/generic/sha256sums)
 
-Version [OpenWRT 19.07.0-rc1](https://downloads.openwrt.org/releases/19.07.0-rc1/targets/ar71xx/generic/):
-* [openwrt-19.07.0-rc1-ar71xx-generic-tl-wdr4300-v1-squashfs-factory.bin](https://downloads.openwrt.org/releases/19.07.0-rc1/targets/ar71xx/generic/openwrt-19.07.0-rc1-ar71xx-generic-tl-wdr4300-v1-squashfs-factory.bin)
-* [openwrt-19.07.0-rc1-ar71xx-generic-tl-wdr4300-v1-squashfs-sysupgrade.bin](https://downloads.openwrt.org/releases/19.07.0-rc1/targets/ar71xx/generic/openwrt-19.07.0-rc1-ar71xx-generic-tl-wdr4300-v1-squashfs-sysupgrade.bin)
-* [sha256sums](https://downloads.openwrt.org/releases/19.07.0-rc1/targets/ar71xx/generic/sha256sums)
-
-Version [OpenWRT 18.06.5](https://downloads.openwrt.org/releases/18.06.0/targets/ar71xx/generic/):
-* [openwrt-18.06.5-ar71xx-generic-tl-wdr4300-v1-squashfs-factory.bin](https://downloads.openwrt.org/releases/18.06.5/targets/ar71xx/generic/openwrt-18.06.5-ar71xx-generic-tl-wdr4300-v1-squashfs-factory.bin)
-* [openwrt-18.06.5-ar71xx-generic-tl-wdr4300-v1-squashfs-sysupgrade.bin](https://downloads.openwrt.org/releases/18.06.5/targets/ar71xx/generic/openwrt-18.06.5-ar71xx-generic-tl-wdr4300-v1-squashfs-sysupgrade.bin)
-* [sha256sums](https://downloads.openwrt.org/releases/18.06.5/targets/ar71xx/generic/sha256sums)
-
 # Mise à jour
 Se connecter au routeur via SSH:
 `whoami@localhost:~$ ssh root@router`
