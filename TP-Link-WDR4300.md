@@ -114,7 +114,7 @@ Filesystem                Size      Used Available Use% Mounted on
 ## Paquets recommandés (Post mise-à-jour)
 Je recommande l'installation de quelques paquets optionnels auxquels je fais référence dans les procédures suivantes:
 * [Configuration "routeur"](https://github.com/th0ma7/openwrt/wiki/Configuration-%22routeur%22)
-* Adresse WAN et DDNS
+* [WAN et DDNS](https://github.com/th0ma7/openwrt/wiki/WAN-et-DDNS)
 * [Réseau invité `guest`](https://github.com/th0ma7/openwrt/wiki/R%C3%A9seau-invit%C3%A9-%60guest%60)
 * [DNS, TLS & DNSSEC](https://github.com/th0ma7/openwrt/wiki/DNS,-TLS-&-DNSSEC)
 
