@@ -119,6 +119,7 @@ Dans mon cas j'utilise les outils suivants:
 Suivant la mise à jour la configuration a été conservée cependant il est nécessaire de:
 * réinstaller ses paquets optionnels
 * **OPTIONNEL:** configurer `stubby` pour les requêtes directe du LAN au port 5453
+
 La technique d'installation utilisée est pratique sur les routeurs avec peu d'espace disque.
 1. Les paquets sont tout d'abord téléchargés dans le répertoire `/tmp` qui est en réalité de la mémoire temporaire formaté en `tmpfs` au démarrage.  Ceci ne prend aucun espace permanent et permet de valider la taille approximative requise à venir pour l'installation.
 2. On installe les paquets fraichement téléchargés en pointant vers le répertoire local `"."` comme source.
