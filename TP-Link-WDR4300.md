@@ -1,4 +1,6 @@
-Je possède entre autre un TL-WDR4300-v1.3 dont je suis plutôt satisfait. Il me sert de routeur principal à titre de point d'entrée sur mon réseau. La procédure qui suit présume que le routeur a déjà été imagé avec OpenWRT et que l'on désire appliquer une mise à jour.
+Je possède entre autre un TL-WDR4300-v1.3 dont je suis plutôt satisfait. Il me sert de routeur principal à titre de point d'entrée sur mon réseau.  Je n'utilise sa fonctionalité WIFI qu'exceptionnellement puisque je possède un autre routeur plus récent configuré à titre de point d'accès (AP).  Le principal défaut de ce routeur est le manque criant d'espace disque: il ne reste que 3.6MB après l'application de l'image d'OpenWRT.
+
+La procédure qui suit présume que le routeur a déjà été imagé avec OpenWRT et que l'on désire appliquer une mise à jour.  Ensuite un jeux d'outils minimal optionnel est déployé sur le routeur.
 
 # Documentations
 * [OpenWRT Quick Start Guide](https://openwrt.org/docs/guide-quick-start/start)
@@ -103,6 +105,12 @@ BusyBox v1.30.1 () built-in shell (ash)
 root@th0ma7-router:~# uname -a
 Linux th0ma7-router 4.14.156 #0 Sat Nov 30 15:52:33 2019 mips GNU/Linux
 ```
+Espace disque initial:
+```
+# df -h /overlay
+Filesystem                Size      Used Available Use% Mounted on
+/dev/mtdblock3            3.9M    312.0K      3.6M   8% /overlay
+```
 ## Paquets recommandés (Post mise-à-jour)
 Je recommande l'installation de quelques paquets optionnels auxquels je fais référence dans les procédures suivantes:
 * [Configuration "routeur"](https://github.com/th0ma7/openwrt/wiki/Configuration-%22routeur%22)
@@ -131,12 +139,6 @@ root@openwrt:~/tmp# rm *.ipk
 root@openwrt:~/tmp# uci add_list stubby.global.listen_address='192.168.80.1@5453'
 root@openwrt:~/tmp# uci commit
 root@openwrt:~/tmp# reboot
-```
-Espace disque avant:
-```
-# df -h /overlay
-Filesystem                Size      Used Available Use% Mounted on
-/dev/mtdblock3            3.9M    312.0K      3.6M   8% /overlay
 ```
 Espace disque après:
 ```
