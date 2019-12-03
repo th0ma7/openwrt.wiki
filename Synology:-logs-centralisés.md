@@ -1,5 +1,6 @@
-# Synology
+L'idée est d'acheminer l'ensemble des journaux (`logs`) de nos systèmes vers un endroit unique, le cas présent, un serveur NAS Synology.  La procédure qui suit explique comment préparer son NAS puis configurer OpenWRT pour y acheminer les journaux.
 
+# Synology
 Accéder au `Centre des paquets`:
 <br><img src="https://github.com/th0ma7/synology/blob/master/images/synology-packagecenter-icon.png" width="80">
 
