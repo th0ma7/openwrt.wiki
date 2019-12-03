@@ -26,7 +26,7 @@ Une fois le domaine ajouté chez Hurricane Electric, éditer la nouvelle zone et
 
 he.net-GenerateKey.png
 
-La fenêtre suivante proposera l'option “Generate a key” auquel il est essentiel de conserver copie pour les étapes suivantes. Vous obtiendrez alors le message "Successfully generated key for dynamic record home.<domain>".
+La fenêtre suivante proposera l'option “`Generate a key`” auquel il est essentiel de conserver copie pour les étapes suivantes. Vous obtiendrez alors le message "`Successfully generated key for dynamic record home.<domain>`".
 
 he.net-GenerateKey-SubWindow.png
 
