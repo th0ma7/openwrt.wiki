@@ -142,9 +142,9 @@ La technique d'installation utilisée est pratique sur les routeurs avec peu d'e
 ```
 root@openwrt:~# cd /tmp
 root@openwrt:~/tmp# opkg update
-root@openwrt:~/tmp# opkg install dnsmasq-full ddns-scripts libustream-openssl20150806 sqm-scripts stubby miniupnpd --download-only
+root@openwrt:~/tmp# opkg install dnsmasq-full ddns-scripts luci-app-ddns libustream-openssl20150806 sqm-scripts stubby miniupnpd --download-only
 root@openwrt:~/tmp# opkg remove dnsmasq
-root@openwrt:~/tmp# opkg install dnsmasq-full ddns-scripts libustream-openssl20150806 sqm-scripts stubby miniupnpd --cache .
+root@openwrt:~/tmp# opkg install dnsmasq-full ddns-scripts luci-app-ddns libustream-openssl20150806 sqm-scripts stubby miniupnpd --cache .
 root@openwrt:~/tmp# rm *.ipk
 root@openwrt:~/tmp# uci add_list stubby.global.listen_address='192.168.80.1@5453'
 root@openwrt:~/tmp# uci commit
