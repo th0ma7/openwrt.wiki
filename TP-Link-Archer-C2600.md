@@ -134,7 +134,7 @@ L'appareil redémarrera et le led WAN (ressemble à une antenne satellite) devie
 * LEDE "Community" Clean: environs 8-10 minutes
 Note: Avec les version précédentes il y avait un problème avec le redémarrage ou l'appareil devenait complètement éteint avec aucun led actif nécessitant alors un redémarrage manuel on|off afin que la mise à jour s'applique adéquatement.  
 
-## Résultat LEDE 19.03.0 version "Officielle":
+## Résultat LEDE 19.07.3 version "Officielle":
 ```
 BusyBox v1.30.1 () built-in shell (ash)
 
