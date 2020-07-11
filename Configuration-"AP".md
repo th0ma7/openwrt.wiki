@@ -33,7 +33,7 @@ root@openwrt:~# echo "*/10 * * * * scp root@192.168.80.1:/tmp/hosts/dhcp.cfg0141
 root@openwrt:~# chmod 600 /etc/crontabs/root
 root@openwrt:~# /etc/init.d/cron restart
 ```
-Via `logread` on peut valider l'exécution de notre tâche `cron`:
+Via `logread` on peut valider l'exécution de notre tâche `cron` via `logread -e cron` ou suivre en direct:
 ```
 root@openwrt:~# logread -f
 Wed Nov 13 21:39:00 2019 cron.info crond[12505]: USER root pid 12515 cmd scp root@192.168.80.1:/tmp/dhcp.leases /tmp
