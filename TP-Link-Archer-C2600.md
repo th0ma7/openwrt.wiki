@@ -57,43 +57,76 @@ La procédure de mise à jour ne s'applique qu'à partir d'un routeur sur lequel
 
 Pour un routeur utilisant déjà OpenWRT | LEDE, se connecter au routeur via SSH:
 ```
-whoami@localhost:~$ ssh root@OpenWRT
+whoami@localhost:~$ ssh root@openwrt
 ```
 
 Télécharger et vérifier l’image:
 ```
 root@OpenWrt:~# cd /tmp
-root@OpenWrt:~# wget --no-check-certificate https://downloads.openwrt.org/releases/18.06.0/targets/ipq806x/generic/openwrt-18.06.0-ipq806x-tplink_c2600-squashfs-sysupgrade.bin
-root@OpenWrt:~# wget --no-check-certificate https://downloads.openwrt.org/releases/18.06.0/targets/ipq806x/generic/sha256sums
+root@OpenWrt:~# wget --no-check-certificate https://downloads.openwrt.org/releases/19.07.3/targets/ipq806x/generic/openwrt-19.07.3-ipq806x-generic-tplink_c2600-squashfs-sysupgrade.bin
+root@OpenWrt:~# wget --no-check-certificate https://downloads.openwrt.org/releases/19.07.3/targets/ipq806x/generic/sha256sums
 root@OpenWrt:~# sha256sum -c sha256sums  2>/dev/null | grep OK
-openwrt-18.06.0-ipq806x-tplink_c2600-squashfs-sysupgrade.bin: OK
+openwrt-19.07.3-ipq806x-generic-tplink_c2600-squashfs-sysupgrade.bin: OK
 ```
 
 ATTENTION: À FAIRE SUR RÉSEAU CABLÉ, PAS SUR WIFI!
 Lancer le processus de mise à jour - laisser aller le processus même s'il semble demander une confirmation!
 
 ```
-root@OpenWrt:~# sysupgrade -v /tmp/openwrt-18.06.0-ipq806x-tplink_c2600-squashfs-sysupgrade.bin
+root@OpenWrt:~# sysupgrade -v /tmp/openwrt-19.07.3-ipq806x-generic-tplink_c2600-squashfs-sysupgrade.bin
 Saving config files...
-...
-Sending TERM to remaining processes ... ubusd askfirst logd rpcd netifd odhcpd uhttpd dnsmasq ntpd 
-Sending KILL to remaining processes ... askfirst 
-Switching to ramdisk...
-Performing system upgrade...
-Unlocking os-image ...
-Unlocking rootfs ...
-
-Writing from <stdin> to os-image ...     
-
-Writing from <stdin> to rootfs ...     
-Appending jffs2 data from /tmp/sysupgrade.tgz to rootfs..
-    
-Upgrade completed
-Rebooting system...
-umount: can't unmount /dev/pts: Resource busy
-umount: can't unmount /dev: Resource busy
-umount: can't unmount /tmp: Resource busy
-packet_write_wait: Connection to 192.168.80.2 port 22: Broken pipe
+etc/config/dhcp
+etc/config/dropbear
+etc/config/firewall
+etc/config/fstab
+etc/config/luci
+etc/config/luci-ORIG
+etc/config/network
+etc/config/rpcd
+etc/config/system
+etc/config/ubootenv
+etc/config/ucitrack
+etc/config/ucitrack-opkg
+etc/config/uhttpd
+etc/config/uhttpd-NEW
+etc/config/uhttpd-ORIG
+etc/config/wireless
+etc/crontabs/root
+etc/dropbear/authorized_keys
+etc/dropbear/dropbear_rsa_host_key
+etc/dropbear/id_rsa
+etc/dropbear/id_rsa.pub
+etc/group
+etc/hosts
+etc/inittab
+etc/luci-uploads/.placeholder
+etc/opkg/keys/0b26f36ae0f4106d
+etc/opkg/keys/1035ac73cc4e59e3
+etc/opkg/keys/5151f69420c3f508
+etc/opkg/keys/72a57f2191b211e0
+etc/opkg/keys/792d9d9b39f180dc
+etc/opkg/keys/9ef4694208102c43
+etc/opkg/keys/b26f36ae0f4106d
+etc/opkg/keys/b2d571e0880ff617
+etc/opkg/keys/b5043e70f9a75cde
+etc/opkg/keys/c10b9afab19ee428
+etc/opkg/keys/c28e2b5619e87146
+etc/opkg/keys/dace9d4df16896bf
+etc/opkg/keys/dd6de0d06bbd3d85
+etc/opkg/keys/f94b9dd6febac963
+etc/passwd
+etc/profile
+etc/rc.local
+etc/shadow
+etc/shells
+etc/sysctl.conf
+etc/uhttpd.crt
+etc/uhttpd.key
+etc/uhttpd.key
+etc/uhttpd.crt
+Commencing upgrade. Closing all shell sessions.
+Connection to 192.168.80.2 closed by remote host.
+Connection to 192.168.80.2 closed.
 ```
 
 L'appareil redémarrera et le led WAN (ressemble à une antenne satellite) deviendra ambré durant quelques secondes puis le led de mise sous tension Φ clignotera durant plusieurs minutes pendant laquelle la mise à jour s'appliquera.
