@@ -36,7 +36,8 @@ uci commit
 ```
 Redémarrer le service pour que les changements prennent effet:
 ```
-root@th0ma7-router:/etc/config# /etc/init.d/stubby restart
+root@th0ma7-router:~# /etc/init.d/stubby enable
+root@th0ma7-router:~# /etc/init.d/stubby restart
 ```
 Tester la résolution DNS à partir d'un client:
 ```
