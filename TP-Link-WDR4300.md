@@ -150,6 +150,12 @@ root@openwrt:~/tmp# uci add_list stubby.global.listen_address='192.168.80.1@5453
 root@openwrt:~/tmp# uci commit
 root@openwrt:~/tmp# reboot
 ```
+Si problème avec `stubby`:
+```
+root@openwrt:~/tmp# wget --no-check-certificate https://github.com/th0ma7/openwrt/raw/master/19.07.3/packages/ar71xx/stubby_0.3.0-1_mips_24kc.ipk
+root@openwrt:~/tmp# uci add_list stubby.global.listen_address='192.168.80.1@5453'
+root@openwrt:~/tmp# uci commit
+```
 Espace disque après:
 ```
 # df -h /overlay
