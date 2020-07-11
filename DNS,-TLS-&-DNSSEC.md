@@ -18,7 +18,7 @@ Par défaut utilise les service DNS de cloudflare-dns.com.  La configuration peu
 
 Installer `stubby`:
 ```
-# root@openwrt:~# opkg install stubby
+root@openwrt:~# opkg install stubby
 ```
 Configurer `stubby` afin d'écouter sur le port 5453 de notre réseau local:
 ```
