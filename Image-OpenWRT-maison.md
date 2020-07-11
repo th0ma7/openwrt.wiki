@@ -89,12 +89,60 @@ $ make -j `nproc`
 
 # Compiler un paquet spécifique:
 * https://openwrt.org/docs/guide-developer/single.package
-Afin de compiler des paquets spécifiques sélectionner les options:
+
+Un bug rencontré avec `stubby` se situe dans l'ordonnancement des ses dépendances.  Au final le paquet n'est pas disponible dans les canaux standards pour mon routeur.  Pour contourner ce problème on doit tout d'abord:
+1. compiler ses dépences
+2. compiler `stubby`
+3. ensuite reproduire le processus normal de création de paquet
+
+Installer les outils:
+```
+make tools/install
+make toolchain/install
+```
+
+Pour atteindre `stubby` on doit d'abord compiler toutes ses dépendances:
+
+<br>`unbound`:
+```
+$ make -j1 V=s package/unbound/compile
+$ make -j1 V=s package/unbound/check
+```
+`libidn2`:
+```
+$ make -j1 V=s package/libidn2/compile
+$ make -j1 V=s package/libidn2/check
+```
+`getdns`:
+```
+$ make -j1 V=s package/getdns/compile
+$ make -j1 V=s package/getdns/check
+```
+Compiler le paquet désiré (`stubby`):
+```
+$ make -j1 V=s package/stubby/compile
+$ make -j1 V=s package/stubby/check
+
+```
+Si erreur on peut nettoyer et recommencer:
+```
+$ make package/getdns/clean
+```
+
+Re-configurer OpenWRT:
+```
+$ make menuconfig
+```
+Maintenant reproduire le processus normal de création de paquet, sélectionner les options suivantes:
 ```
 [*] Build the OpenWrt Image Builder
 [*]   Include package repositories (NEW)
 [*] Build the OpenWrt SDK
 [*] Package the OpenWrt-based Toolchain
+```
+Sauvegarder la configuration puis quitter:
+```
+< Save >  &  < Exit >
 ```
 Sélectionner le paquet en particulier à compiler:
 ```
@@ -105,39 +153,10 @@ Compiler le tout
 ```
 $ make -j`nproc`
 ```
-Installer les outils:
+Valider que le paquet a été généré:
 ```
-make tools/install
-make toolchain/install
-```
-Pour atteindre `stubby` on doit d'abord compiler toutes ses dépendances:
-
-<br>`unbound`:
-```
-$ make -j1 V=s package/unbound/compile
-$ make -j1 V=s package/unbound/check
-$ make -j1 V=s package/unbound/install
-```
-`libidn2`:
-```
-$ make -j1 V=s package/libidn2/compile
-$ make -j1 V=s package/libidn2/check
-$ make -j1 V=s package/libidn2/install
-```
-`getdns`:
-```
-$ make -j1 V=s package/getdns/compile
-$ make -j1 V=s package/getdns/check
-$ make -j1 V=s package/getdns/install
-```
-Compiler le paquet désiré (`stubby`):
-```
-$ make -j1 V=s package/stubby/compile
-$ make -j1 V=s package/stubby/check
-$ make -j1 V=s package/stubby/install
-$ make package/index
-```
-Si erreur on peut nettoyer et recommencer:
-```
-$ make package/getdns/clean
+$ find . -name "*.ipk" | grep stubby
+./staging_dir/packages/ar71xx/stubby_0.3.0-1_mips_24kc.ipk
+./build_dir/target-mips_24kc_musl/openwrt-imagebuilder-ar71xx-generic.Linux-x86_64/packages/stubby_0.3.0-1_mips_24kc.ipk
+./bin/packages/mips_24kc/packages/stubby_0.3.0-1_mips_24kc.ipk
 ```
