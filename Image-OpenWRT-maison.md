@@ -100,7 +100,7 @@ Installer les outils:
 make tools/install
 make toolchain/install
 ```
-Pour atteindre `stubby` on doit passer en revue ses dépendances:
+Pour atteindre `stubby` on doit d'abord compiler toutes ses dépendances:
 
 <br>unbound:
 ```
@@ -120,7 +120,7 @@ $ make -j1 V=s package/getdns/compile
 $ make -j1 V=s package/getdns/check
 $ make -j1 V=s package/getdns/install
 ```
-Compiler le paquet désiré (stubby):
+Compiler le paquet désiré (`stubby`):
 ```
 $ make -j1 V=s package/stubby/compile
 $ make -j1 V=s package/stubby/check
