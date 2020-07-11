@@ -11,10 +11,10 @@ La procédure qui suit présume que le routeur a déjà été imagé avec OpenWR
 
 Pour les intéressés voici les différentes images disponibles pour ce modèle de routeur. Personnellement je recommande à plus récente version OpenWRT:
 
-Version [OpenWRT 19.07.0-rc2](https://downloads.openwrt.org/releases/19.07.0-rc2/targets/ar71xx/generic/):
-* [openwrt-19.07.0-rc2-ar71xx-generic-tl-wdr4300-v1-squashfs-factory.bin](https://downloads.openwrt.org/releases/19.07.0-rc2/targets/ar71xx/generic/openwrt-19.07.0-rc2-ar71xx-generic-tl-wdr4300-v1-squashfs-factory.bin)
-* [openwrt-19.07.0-rc2-ar71xx-generic-tl-wdr4300-v1-squashfs-sysupgrade.bin](https://downloads.openwrt.org/releases/19.07.0-rc2/targets/ar71xx/generic/openwrt-19.07.0-rc2-ar71xx-generic-tl-wdr4300-v1-squashfs-sysupgrade.bin)
-* [sha256sums](https://downloads.openwrt.org/releases/19.07.0-rc2/targets/ar71xx/generic/sha256sums)
+Version [OpenWRT 19.07.3](https://downloads.openwrt.org/releases/19.07.3/targets/ar71xx/generic/):
+* [openwrt-19.07.3-ar71xx-generic-tl-wdr4300-v1-squashfs-factory.bin](https://downloads.openwrt.org/releases/19.07.3/targets/ar71xx/generic/openwrt-19.07.3-ar71xx-generic-tl-wdr4300-v1-squashfs-factory.bin)
+* [openwrt-19.07.3-ar71xx-generic-tl-wdr4300-v1-squashfs-sysupgrade.bin](https://downloads.openwrt.org/releases/19.07.3/targets/ar71xx/generic/openwrt-19.07.3-ar71xx-generic-tl-wdr4300-v1-squashfs-sysupgrade.bin)
+* [sha256sums](https://downloads.openwrt.org/releases/19.07.3/targets/ar71xx/generic/sha256sums)
 
 # Mise à jour
 Se connecter au routeur via SSH:
@@ -23,64 +23,79 @@ Se connecter au routeur via SSH:
 Télécharger et vérifier l’image. Personnellement j'ai une forte préférence à utiliser la plus récente version officielle:
 ```
 root@openwrt:~# cd /tmp
-root@openwrt:~# wget --no-check-certificate https://downloads.openwrt.org/releases/19.07.0-rc2/targets/ar71xx/generic/openwrt-19.07.0-rc2-ar71xx-generic-tl-wdr4300-v1-squashfs-sysupgrade.bin
-root@openwrt:~# wget --no-check-certificate https://downloads.openwrt.org/releases/19.07.0-rc2/targets/ar71xx/generic/sha256sums
+root@openwrt:~# wget --no-check-certificate https://downloads.openwrt.org/releases/19.07.3/targets/ar71xx/generic/openwrt-19.07.3-ar71xx-generic-tl-wdr4300-v1-squashfs-sysupgrade.bin
+root@openwrt:~# wget --no-check-certificate https://downloads.openwrt.org/releases/19.07.3/targets/ar71xx/generic/sha256sums
 root@openwrt:~# sha256sum -c sha256sums 2>/dev/null | grep OK
-openwrt-19.07.0-rc2-ar71xx-generic-tl-wdr4300-v1-squashfs-sysupgrade.bin: OK
+openwrt-19.07.3-ar71xx-generic-tl-wdr4300-v1-squashfs-sysupgrade.bin: OK
 ```
 ATTENTION: À FAIRE SUR RÉSEAU CABLÉ, PAS SUR WIFI!
 
 Lancer le processus de mise à jour - laisser aller le processus même s'il semble demander une confirmation!
 ```
-root@openwrt:~# sysupgrade -v /tmp/openwrt-19.07.0-rc2-ar71xx-generic-tl-wdr4300-v1-squashfs-sysupgrade.bin
+root@openwrt:~# sysupgrade -v /tmp/openwrt-19.07.3-ar71xx-generic-tl-wdr4300-v1-squashfs-sysupgrade.bin
 Image metadata not found
 Saving config files...
 etc/config/bandwidthd
+etc/config/bandwidthd-opkg
 etc/config/ddns
 etc/config/ddns-opkg
 etc/config/dhcp
+etc/config/dhcp-20191113
 etc/config/dhcp-CLEANUP
 etc/config/dhcp-ORIG
+etc/config/dhcp-opkg
 etc/config/dropbear
 etc/config/firewall
 etc/config/luci
 etc/config/network
 etc/config/rpcd
 etc/config/sqm
+etc/config/sqm-opkg
+etc/config/stubby
 etc/config/system
 etc/config/ubootenv
 etc/config/ucitrack
 etc/config/uhttpd
+etc/config/unbound
 etc/config/upnpd
+etc/config/upnpd-opkg
 etc/config/wireless
 etc/dropbear/authorized_keys
+etc/dropbear/authorized_keys-ORIG
 etc/dropbear/dropbear_rsa_host_key
 etc/group
 etc/hosts
 etc/inittab
 etc/luci-uploads/.placeholder
+etc/opkg/keys/0b26f36ae0f4106d
 etc/opkg/keys/1035ac73cc4e59e3
 etc/opkg/keys/5151f69420c3f508
 etc/opkg/keys/72a57f2191b211e0
 etc/opkg/keys/792d9d9b39f180dc
 etc/opkg/keys/9ef4694208102c43
 etc/opkg/keys/b26f36ae0f4106d
+etc/opkg/keys/b2d571e0880ff617
 etc/opkg/keys/b5043e70f9a75cde
 etc/opkg/keys/c10b9afab19ee428
 etc/opkg/keys/dace9d4df16896bf
 etc/opkg/keys/dd6de0d06bbd3d85
+etc/opkg/keys/f94b9dd6febac963
 etc/passwd
 etc/profile
 etc/rc.local
 etc/shadow
 etc/shells
 etc/sysctl.conf
+etc/uhttpd.crt
+etc/uhttpd.key
+etc/uhttpd.key
+etc/uhttpd.crt
 Commencing upgrade. Closing all shell sessions.
 Connection to 192.168.80.1 closed by remote host.
 Connection to 192.168.80.1 closed.
 ```
 
-Résultat OpenWRT 19.07.0-rc1:
+Résultat OpenWRT 19.07.3:
 ```
 BusyBox v1.30.1 () built-in shell (ash)
 
@@ -90,10 +105,10 @@ BusyBox v1.30.1 () built-in shell (ash)
  |_______||   __|_____|__|__||________||__|  |____|
           |__| W I R E L E S S   F R E E D O M
  -----------------------------------------------------
- OpenWrt 19.07.0-rc2, r10775-db8345d8e4
+ OpenWrt 19.07.3, r11063-85e04e9f46
  -----------------------------------------------------
 root@th0ma7-router:~# uname -a
-Linux th0ma7-router 4.14.156 #0 Sat Nov 30 15:52:33 2019 mips GNU/Linux
+Linux th0ma7-router 4.14.180 #0 Sat May 16 18:32:20 2020 mips GNU/Linux
 ```
 Espace disque initial:
 ```
