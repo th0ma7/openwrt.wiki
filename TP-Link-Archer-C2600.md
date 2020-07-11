@@ -369,7 +369,7 @@ root@lede:~#
 ```
 
 # Ajustement des led
-Avant la version 19.07.x le fonctionnement des indicateurs d'état led sur le routeur n'étaient pas pleinement fonctionnels et la  majorité étaient éteints par défaut.  Depuis les indicateurs d'état du WIFI (radio0 et radio1) sont maintenant supportés par le pilote réseau.  La procédure qui suit n'était valide qu'avec les version 18.06 et précédentes et permettait d'obtenir un état "décent" des LED:
+Avant la version 19.07.x le fonctionnement des indicateurs d'état led sur le routeur n'étaient pas pleinement fonctionnels et la  majorité étaient éteints par défaut.  Depuis les indicateurs d'état du WIFI (radio0 et radio1) sont maintenant supportés par le pilote réseau.  La procédure qui suit n'est plus pertinente avec la version 19.07.x  et n'est valide qu'avec les version 18.06 et précédentes permettant d'obtenir un état "décent" des LED:
 
 Retirer la configuration par défaut:
 ```
