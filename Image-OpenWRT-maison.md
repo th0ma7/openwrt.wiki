@@ -1,4 +1,7 @@
-L'idée ici est d'être en mesure de créer une image maison "sur-mesure".
+L'idée ici est d'être en mesure de créer une image maison "sur-mesure".  Ensuite il nous est alors possible de créer ou modifier des paquets à la pièce pour nos besoins.
+
+# Compiler une image spécifique
+* https://openwrt.org/docs/guide-developer/quickstart-build-images
 
 Extraire le dépôt git OpenWRT:
 ```
@@ -83,3 +86,7 @@ Amorcer le processus de compilation:
 ```
 $ make -j `nproc`
 ```
+
+# Compiler un paquet spécifique:
+* https://openwrt.org/docs/guide-developer/single.package
+
