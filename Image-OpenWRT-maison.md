@@ -102,19 +102,19 @@ make toolchain/install
 ```
 Pour atteindre `stubby` on doit d'abord compiler toutes ses dépendances:
 
-<br>unbound:
+<br>`unbound`:
 ```
 $ make -j1 V=s package/unbound/compile
 $ make -j1 V=s package/unbound/check
 $ make -j1 V=s package/unbound/install
 ```
-libidn2:
+`libidn2`:
 ```
 $ make -j1 V=s package/libidn2/compile
 $ make -j1 V=s package/libidn2/check
 $ make -j1 V=s package/libidn2/install
 ```
-getdns:
+`getdns`:
 ```
 $ make -j1 V=s package/getdns/compile
 $ make -j1 V=s package/getdns/check
