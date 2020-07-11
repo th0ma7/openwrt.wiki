@@ -23,6 +23,11 @@ OpenWRT version [SNAPSHOT](https://downloads.openwrt.org/snapshots/targets/ipq80
 * [openwrt-ipq806x-tplink_c2600-squashfs-sysupgrade.bin](https://downloads.openwrt.org/snapshots/targets/ipq806x/generic/openwrt-ipq806x-tplink_c2600-squashfs-sysupgrade.bin)
 * [sha256sums](https://downloads.openwrt.org/snapshots/targets/ipq806x/generic/sha256sums)
 
+## OpenWRT 19.07.3
+Version OpenWRT [19.07.3](https://downloads.openwrt.org/releases/19.07.3/targets/ipq806x/generic/):
+* [openwrt-19.07.3-ipq806x-generic-tplink_c2600-squashfs-factory.bin](https://downloads.openwrt.org/releases/19.07.3/targets/ipq806x/generic/openwrt-19.07.3-ipq806x-generic-tplink_c2600-squashfs-factory.bin)
+* [openwrt-19.07.3-ipq806x-generic-tplink_c2600-squashfs-sysupgrade.bin](https://downloads.openwrt.org/releases/19.07.3/targets/ipq806x/generic/openwrt-19.07.3-ipq806x-generic-tplink_c2600-squashfs-sysupgrade.bin)
+* [sha256sums](https://downloads.openwrt.org/releases/19.07.3/targets/ipq806x/generic/sha256sums)
 
 ## OpenWRT 18.06.0
 Version OpenWRT [18.06.0](https://downloads.openwrt.org/releases/18.06.0/targets/ipq806x/generic/):
