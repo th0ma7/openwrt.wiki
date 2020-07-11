@@ -29,6 +29,7 @@ Créer un tâche `cron` et redémarrer le service associé:
 ```
 root@openwrt:~# echo "0/15 * * * * scp root@192.168.80.1:/tmp/dhcp.leases /tmp" > /etc/crontabs/root
 root@openwrt:~# echo "0/15 * * * * scp root@192.168.80.1:/tmp/hosts/odhcpd /tmp/hosts" >> /etc/crontabs/root
+root@openwrt:~# echo "0/15 * * * * scp root@192.168.80.1:/tmp/hosts/dhcp.cfg01411 /tmp/hosts" >> /etc/crontabs/root
 root@openwrt:~# chmod 600 /etc/crontabs/root
 root@openwrt:~# /etc/init.d/cron restart
 ```
@@ -39,8 +40,11 @@ Wed Nov 13 21:39:00 2019 cron.info crond[12505]: USER root pid 12515 cmd scp roo
 ```
 Et confirmer ensuite que le fichier résultat `dhcp.leases` à bien été déposé dans le répertoire `/tmp`:
 ```
-# ls -1la /tmp/dhcp.leases 
--rw-r--r--    1 root     root          1755 Nov 13 21:45 /tmp/dhcp.leases
+# ls -1la /tmp/dhcp.leases /tmp/hosts/odhcpd
+ls -1la /tmp/dhcp.leases /tmp/hosts/odhcpd /tmp/hosts/dhcp.cfg01411c
+-rw-r--r--    1 root     root          1853 Jul 11 15:15 /tmp/dhcp.leases
+-rw-r--r--    1 root     root           274 Jul 11 15:15 /tmp/hosts/dhcp.cfg01411c
+-rw-r--r--    1 root     root           113 Jul 11 15:15 /tmp/hosts/odhcpd
 ```
 
 À partir de ce moment la page d'état du point d'accès sera en mesure de faire l'association entre le nom et la connection WIFI des Équipements Associées.
