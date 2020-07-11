@@ -78,6 +78,11 @@ Target Profile (Default Profile (all drivers))  --->
 
 Target Profile (TP-LINK TL-WDR4300 v1)  --->
 ```
+Si l'on veut ensuite compiler des paquets spécifiques sélectionner les options:
+```
+[*] Build the OpenWrt SDK
+[*] Package the OpenWrt-based Toolchain
+```
 Sauvegarder la configuration puis quitter:
 ```
 < Save >  &  < Exit >
