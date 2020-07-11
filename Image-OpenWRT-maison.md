@@ -105,18 +105,26 @@ Pour atteindre `stubby` on doit passer en revue ses dépendances:
 <br>unbound:
 ```
 $ make -j1 V=s package/unbound/compile
+$ make -j1 V=s package/unbound/check
+$ make -j1 V=s package/unbound/install
 ```
 libidn2:
 ```
 $ make -j1 V=s package/libidn2/compile
+$ make -j1 V=s package/libidn2/check
+$ make -j1 V=s package/libidn2/install
 ```
 getdns:
 ```
 $ make -j1 V=s package/getdns/compile
+$ make -j1 V=s package/getdns/check
+$ make -j1 V=s package/getdns/install
 ```
 Compiler le paquet désiré (stubby):
 ```
 $ make -j1 V=s package/stubby/compile
+$ make -j1 V=s package/stubby/check
+$ make -j1 V=s package/stubby/install
 $ make package/index
 ```
 Si erreur on peut nettoyer et recommencer:
