@@ -90,3 +90,31 @@ $ make -j `nproc`
 # Compiler un paquet spécifique:
 * https://openwrt.org/docs/guide-developer/single.package
 
+Installer les outils:
+```
+make tools/install
+make toolchain/install
+```
+Pour atteindre `stubby` on doit passer en revue ses dépendances:
+
+<br>unbound:
+```
+$ make -j1 V=s package/unbound/compile
+```
+libidn2:
+```
+$ make -j1 V=s package/libidn2/compile
+```
+getdns:
+```
+$ make -j1 V=s package/getdns/compile
+```
+Compiler le paquet désiré (stubby):
+```
+$ make -j1 V=s package/stubby/compile
+$ make package/index
+```
+Si erreur on peut nettoyer et recommencer:
+```
+$ make package/getdns/clean
+```
