@@ -369,7 +369,7 @@ root@lede:~#
 ```
 
 # Ajustement des led
-Par défaut le fonctionnement des indicateurs d'état led sur le routeur ne fournissent pas beaucoup d'information puisque la majorité sont éteint.  Avec LEDE rc2 les indicateurs d'état du WIFI (radio0 et radio1) ne sont toujours pas supportés par le pilote réseau.  Cependant tous les autres indicateurs sont fonctionnels mais requiert quelques ajustements que [voici](https://forum.openwrt.org/viewtopic.php?pid=351731#p351731):
+Avant la version 19.07.x le fonctionnement des indicateurs d'état led sur le routeur n'étaient pas pleinement fonctionnels et la  majorité étaient éteints par défaut.  Depuis les indicateurs d'état du WIFI (radio0 et radio1) sont maintenant supportés par le pilote réseau.  La procédure qui suit n'était valide qu'avec les version 18.06 et précédentes et permettait d'obtenir un état "décent" des LED:
 
 Retirer la configuration par défaut:
 ```
