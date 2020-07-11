@@ -6,7 +6,7 @@ Références:
 
 # Images disponibles
 
-Pour les intéressés voici les différentes images disponibles pour ce modèle de routeur.  Personnellement je recommande à plus récente officielle OpenWRT 19.03.3:
+Pour les intéressés voici les différentes images disponibles pour ce modèle de routeur.  Personnellement je recommande à plus récente officielle OpenWRT 19.07.3:
 
 ## TP-Link (images officielles)
 Image d'origine pour le TP-Link Archer C2600 (http://www.tp-link.com/us/download/Archer-C2600.html#Firmware):
