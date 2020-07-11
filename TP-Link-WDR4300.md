@@ -140,37 +140,37 @@ La technique d'installation utilisée est pratique sur les routeurs avec peu d'e
 2. On installe les paquets fraichement téléchargés en pointant vers le répertoire local `"."` comme source.
 3. On efface les paquets `.ipk` téléchargés résiduels
 ```
-root@openwrt:~# cd /tmp
-root@openwrt:~/tmp# opkg update
-root@openwrt:~/tmp# opkg install dnsmasq-full ddns-scripts luci-app-ddns libustream-openssl20150806 sqm-scripts luci-app-sqm stubby miniupnpd --download-only
-root@openwrt:~/tmp# opkg remove dnsmasq
-root@openwrt:~/tmp# opkg install dnsmasq-full ddns-scripts luci-app-ddns libustream-openssl20150806 sqm-scripts luci-app-sqm stubby miniupnpd --cache .
-root@openwrt:~/tmp# rm *.ipk
-root@openwrt:~/tmp# uci add_list stubby.global.listen_address='192.168.80.1@5453'
-root@openwrt:~/tmp# uci commit
-root@openwrt:~/tmp# reboot
+# opkg update
+# cd /tmp
+# opkg install dnsmasq-full ddns-scripts luci-app-ddns libustream-openssl20150806 sqm-scripts luci-app-sqm stubby miniupnpd --download-only
+# opkg remove dnsmasq
+# opkg install dnsmasq-full ddns-scripts luci-app-ddns libustream-openssl20150806 sqm-scripts luci-app-sqm stubby miniupnpd --cache .
+# rm *.ipk
+# uci add_list stubby.global.listen_address='192.168.80.1@5453'
+# uci commit
+# /etc/init.d/stubby enable
+# /etc/init.d/sqm enable
+# reboot
 ```
-Si problème avec `stubby`:
+Si paquet `stubby` non-disponible (but actuel 19.07.3):
 ```
-root@openwrt:~/tmp# wget --no-check-certificate https://github.com/th0ma7/openwrt/raw/master/19.07.3/packages/ar71xx/getdns_1.6.0-2_mips_24kc.ipk
-root@openwrt:~/tmp# wget --no-check-certificate https://github.com/th0ma7/openwrt/raw/master/19.07.3/packages/ar71xx/stubby_0.3.0-1_mips_24kc.ipk
-root@openwrt:~/tmp# opkg install getdns_1.6.0-2_mips_24kc.ipk stubby_0.3.0-1_mips_24kc.ipk
-root@openwrt:~/tmp# rm *.ipk
-root@openwrt:~/tmp# uci add_list stubby.global.listen_address='192.168.80.1@5453'
-root@openwrt:~/tmp# uci commit
-root@openwrt:~/tmp# reboot
+# cd /tmp
+# wget --no-check-certificate https://github.com/th0ma7/openwrt/raw/master/19.07.3/packages/ar71xx/getdns_1.6.0-2_mips_24kc.ipk
+# wget --no-check-certificate https://github.com/th0ma7/openwrt/raw/master/19.07.3/packages/ar71xx/stubby_0.3.0-1_mips_24kc.ipk
+# opkg install getdns_1.6.0-2_mips_24kc.ipk stubby_0.3.0-1_mips_24kc.ipk
+# rm *.ipk
+# uci add_list stubby.global.listen_address='192.168.80.1@5453'
+# uci commit
+# /etc/init.d/stubby enable
+# reboot
 ```
 Si on ne veut pas redémarrer on peut tenter:
 ```
 # /etc/init.d/dnsmasq restart
-udhcpc: started, v1.30.1
-udhcpc: sending discover
-udhcpc: no lease, failing
-udhcpc: started, v1.30.1
-udhcpc: sending discover
-udhcpc: no lease, failing
-
+# /etc/init.d/stubby enable
 # /etc/init.d/stubby restart
+# /etc/init.d/sqm enable
+# /etc/init.d/sqm restart
 ```
 Espace disque après:
 ```
