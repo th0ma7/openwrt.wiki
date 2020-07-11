@@ -78,11 +78,6 @@ Target Profile (Default Profile (all drivers))  --->
 
 Target Profile (TP-LINK TL-WDR4300 v1)  --->
 ```
-Si l'on veut ensuite compiler des paquets spécifiques sélectionner les options:
-```
-[*] Build the OpenWrt SDK
-[*] Package the OpenWrt-based Toolchain
-```
 Sauvegarder la configuration puis quitter:
 ```
 < Save >  &  < Exit >
@@ -94,7 +89,22 @@ $ make -j `nproc`
 
 # Compiler un paquet spécifique:
 * https://openwrt.org/docs/guide-developer/single.package
-
+Afin de compiler des paquets spécifiques sélectionner les options:
+```
+[*] Build the OpenWrt Image Builder
+[*]   Include package repositories (NEW)
+[*] Build the OpenWrt SDK
+[*] Package the OpenWrt-based Toolchain
+```
+Sélectionner le paquet en particulier à compiler:
+```
+Network  ---> IP Addresses and Names  --->
+<*> stubby................................ stubby - (daemon that uses getdns)
+```
+Compiler le tout
+```
+$ make -j`nproc`
+```
 Installer les outils:
 ```
 make tools/install
