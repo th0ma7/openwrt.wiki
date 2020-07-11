@@ -36,7 +36,9 @@ root@openwrt:~# /etc/init.d/cron restart
 Via `logread` on peut valider l'exécution de notre tâche `cron` via `logread -e cron` ou suivre en direct:
 ```
 root@openwrt:~# logread -f
-Wed Nov 13 21:39:00 2019 cron.info crond[12505]: USER root pid 12515 cmd scp root@192.168.80.1:/tmp/dhcp.leases /tmp
+Sat Jul 11 16:30:00 2020 cron.info crond[2940]: USER root pid 3338 cmd scp root@192.168.80.1:/tmp/dhcp.leases /tmp
+Sat Jul 11 16:30:00 2020 cron.info crond[2940]: USER root pid 3339 cmd scp root@192.168.80.1:/tmp/hosts/odhcpd /tmp/hosts
+Sat Jul 11 16:30:00 2020 cron.info crond[2940]: USER root pid 3340 cmd scp root@192.168.80.1:/tmp/hosts/dhcp.cfg01411c /tmp/hosts
 ```
 Et confirmer ensuite que le fichier résultat `dhcp.leases` à bien été déposé dans le répertoire `/tmp`:
 ```
