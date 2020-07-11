@@ -136,9 +136,18 @@ Note: Avec les version précédentes il y avait un problème avec le redémarrag
 
 ## Résultat LEDE 19.03.0 version "Officielle":
 ```
-...
+BusyBox v1.30.1 () built-in shell (ash)
+
+  _______                     ________        __
+ |       |.-----.-----.-----.|  |  |  |.----.|  |_
+ |   -   ||  _  |  -__|     ||  |  |  ||   _||   _|
+ |_______||   __|_____|__|__||________||__|  |____|
+          |__| W I R E L E S S   F R E E D O M
+ -----------------------------------------------------
+ OpenWrt 19.07.3, r11063-85e04e9f46
+ -----------------------------------------------------
 root@th0ma7-wifi:~# uname -a
-Linux th0ma7-wifi 4.14.54 #0 SMP Mon Jul 30 16:25:17 2018 armv7l GNU/Linux
+Linux th0ma7-wifi 4.14.180 #0 SMP Sat May 16 18:32:20 2020 armv7l GNU/Linux
 ```
 
 ## Résultat LEDE 18.06.0 version "Officielle":
