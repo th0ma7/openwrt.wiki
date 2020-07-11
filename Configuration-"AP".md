@@ -40,8 +40,7 @@ Wed Nov 13 21:39:00 2019 cron.info crond[12505]: USER root pid 12515 cmd scp roo
 ```
 Et confirmer ensuite que le fichier résultat `dhcp.leases` à bien été déposé dans le répertoire `/tmp`:
 ```
-# ls -1la /tmp/dhcp.leases /tmp/hosts/odhcpd
-ls -1la /tmp/dhcp.leases /tmp/hosts/odhcpd /tmp/hosts/dhcp.cfg01411c
+# ls -1la /tmp/dhcp.leases /tmp/hosts/odhcpd /tmp/hosts/dhcp.cfg01411c
 -rw-r--r--    1 root     root          1853 Jul 11 15:15 /tmp/dhcp.leases
 -rw-r--r--    1 root     root           274 Jul 11 15:15 /tmp/hosts/dhcp.cfg01411c
 -rw-r--r--    1 root     root           113 Jul 11 15:15 /tmp/hosts/odhcpd
