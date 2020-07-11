@@ -28,6 +28,7 @@ root@openwrt:~# cat ~/.ssh/id_dropbear.pub | ssh root@192.168.80.1 "cat >> /etc/
 Créer un tâche `cron` et redémarrer le service associé:
 ```
 root@openwrt:~# echo "0/15 * * * * scp root@192.168.80.1:/tmp/dhcp.leases /tmp" > /etc/crontabs/root
+root@openwrt:~# echo "0/15 * * * * scp root@192.168.80.1:/tmp/hosts/odhcpd /tmp/hosts" >> /etc/crontabs/root
 root@openwrt:~# chmod 600 /etc/crontabs/root
 root@openwrt:~# /etc/init.d/cron restart
 ```
