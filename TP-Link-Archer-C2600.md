@@ -267,7 +267,7 @@ Jan 22 18:00:48 localhost atftpd[22511]: atftpd terminating after 300 seconds
 Jan 22 18:00:48 localhost atftpd[22511]: Main thread exiting
 ```
 
-La mise à jour prend environs 5 minutes à s'appliquer.  Le routeur redémarre ensuite en utilisant la nouvelle image mais dans mon cas n'a ++__pas__++ activé son service DHCP!  Nous devons alors modifier notre adresse statique pour `192.168.**1**.x`:
+La mise à jour prend environs 5 minutes à s'appliquer.  Le routeur redémarre ensuite en utilisant la nouvelle image mais dans mon cas n'a **pas** activé son service DHCP!  Nous devons alors modifier notre adresse statique pour `192.168.1.x`:
 ```
 $ sudo ip link set eth0 down
 $ sudo ip addr del 192.168.0.66/24 dev eth0
