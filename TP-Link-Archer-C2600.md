@@ -134,6 +134,13 @@ L'appareil redémarrera et le led WAN (ressemble à une antenne satellite) devie
 * LEDE "Community" Clean: environs 8-10 minutes
 Note: Avec les version précédentes il y avait un problème avec le redémarrage ou l'appareil devenait complètement éteint avec aucun led actif nécessitant alors un redémarrage manuel on|off afin que la mise à jour s'applique adéquatement.  
 
+## Résultat LEDE 19.03.0 version "Officielle":
+```
+...
+root@th0ma7-wifi:~# uname -a
+Linux th0ma7-wifi 4.14.54 #0 SMP Mon Jul 30 16:25:17 2018 armv7l GNU/Linux
+```
+
 ## Résultat LEDE 18.06.0 version "Officielle":
 ```
 BusyBox v1.28.3 () built-in shell (ash)
@@ -150,7 +157,7 @@ root@th0ma7-wifi:~# uname -a
 Linux th0ma7-wifi 4.14.54 #0 SMP Mon Jul 30 16:25:17 2018 armv7l GNU/Linux
 ```
 
-!!!Résultat LEDE 17.01.4 version "Community" clean:
+## Résultat LEDE 17.01.4 version "Community" clean:
 ```
 BusyBox v1.25.1 () built-in shell (ash)
 
