@@ -155,6 +155,7 @@ Si problème avec `stubby`:
 root@openwrt:~/tmp# wget --no-check-certificate https://github.com/th0ma7/openwrt/raw/master/19.07.3/packages/ar71xx/getdns_1.6.0-2_mips_24kc.ipk
 root@openwrt:~/tmp# wget --no-check-certificate https://github.com/th0ma7/openwrt/raw/master/19.07.3/packages/ar71xx/stubby_0.3.0-1_mips_24kc.ipk
 root@openwrt:~/tmp# opkg install getdns_1.6.0-2_mips_24kc.ipk stubby_0.3.0-1_mips_24kc.ipk
+root@openwrt:~/tmp# rm *.ipk
 root@openwrt:~/tmp# uci add_list stubby.global.listen_address='192.168.80.1@5453'
 root@openwrt:~/tmp# uci commit
 root@openwrt:~/tmp# reboot
@@ -168,13 +169,14 @@ udhcpc: no lease, failing
 udhcpc: started, v1.30.1
 udhcpc: sending discover
 udhcpc: no lease, failing
-root@th0ma7-router:/etc/config# /etc/init.d/stubby restart
+
+# /etc/init.d/stubby restart
 ```
 Espace disque après:
 ```
 # df -h /overlay
 Filesystem                Size      Used Available Use% Mounted on
-/dev/mtdblock3            3.9M      3.2M    660.0K  83% /overlay
+/dev/mtdblock3            3.9M      3.4M    520.0K  87% /overlay
 ```
 **OPTIONNEL:** Installer les outils de configuration graphiques pour LUCI:
 ```
